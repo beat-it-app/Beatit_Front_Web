@@ -1,0 +1,28 @@
+.canvas {
+  width: 360px;
+  height: 800px;
+  padding-top: 139px;
+  background: var(--black);
+  text-align: center;
+}
+
+.ticket {
+  width: 254px;
+  height: 416px;
+  margin: 0 auto;
+}
+
+.notice {
+  margin: 78px 0 10px;
+  font: var(--text-semi-14);
+}
+
+.notice span {
+  color: var(--orange-1);
+}
+
+.guide {
+  margin: 0 var(--space-24);
+  color: var(--gray-5);
+  font: var(--text-reg-11);
+}

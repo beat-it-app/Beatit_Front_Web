@@ -1,0 +1,22 @@
+.item {
+  margin-bottom: var(--space-20);
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin: 0 0 var(--space-8);
+  color: var(--gray-3);
+  font: var(--text-reg-14);
+}
+
+.lines {
+  width: 10px !important;
+}
+
+.content {
+  color: var(--gray-2);
+  font: var(--text-med-14);
+  white-space: pre-line;
+}

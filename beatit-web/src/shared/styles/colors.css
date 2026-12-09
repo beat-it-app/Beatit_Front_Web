@@ -1,0 +1,27 @@
+/* 출처: Flutter lib/src/core/theme/app_colors.dart */
+:root {
+  --black: #050505;
+  --gray-1: #2f2f2f;
+  --gray-2: #484848;
+  --gray-3: #676767;
+  --gray-4: #8d8d8d;
+  --gray-5: #aeaeae;
+  --gray-6: #d2d2d2;
+  --gray-7: #e2e2e2;
+  --gray-8: #f1f1f1;
+  --white: #ffffff;
+  --gray-background: #1b1b1b;
+  --orange-1: #ff5518;
+  --orange-2: #ff7341;
+  --orange-3: #ff8667;
+  --orange-4: #ffa891;
+  --orange-5: #ffcabd;
+  --orange-6: #ffede8;
+  --green: #2dcc70;
+  --yellow: #fff89a;
+  --yellow-container: #fffde1;
+  --orange-night-container: #5b1400;
+  --error: #ff4747;
+  --error-container: #ffe2e2;
+  --error-night: #ff6161;
+}

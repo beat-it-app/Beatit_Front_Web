@@ -1,0 +1,17 @@
+.chip {
+  min-width: 54px;
+  height: 32px;
+  padding: 0 var(--space-16);
+  border: 1px solid var(--gray-4);
+  border-radius: var(--radius-pill);
+  background: var(--white);
+  color: var(--gray-1);
+  font: var(--text-semi-15);
+  white-space: nowrap;
+}
+
+.selected {
+  border-color: var(--orange-1);
+  background: var(--orange-1);
+  color: var(--white);
+}

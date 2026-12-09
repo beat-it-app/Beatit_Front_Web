@@ -1,0 +1,52 @@
+.card {
+  display: block;
+  color: var(--black);
+  text-decoration: none;
+}
+
+.posterFrame {
+  position: relative;
+  aspect-ratio: 165 / 210;
+}
+
+.poster {
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--gray-6);
+  border-radius: var(--radius-sm);
+  background: var(--gray-8);
+}
+
+.dimmed {
+  opacity: 0.5;
+}
+
+.pastLabel {
+  position: absolute;
+  right: var(--space-8);
+  bottom: var(--space-8);
+  padding: var(--space-4) var(--space-8);
+  background: var(--white);
+  color: var(--gray-2);
+  font: var(--text-med-11);
+}
+
+.date {
+  margin: var(--space-8) 0 0;
+  overflow: hidden;
+  color: var(--gray-4);
+  font: var(--text-reg-15);
+  line-height: 1.2;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.title {
+  display: -webkit-box;
+  margin: var(--space-4) 0 0;
+  overflow: hidden;
+  font: var(--text-semi-18);
+  line-height: 1.25;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}

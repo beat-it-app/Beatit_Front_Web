@@ -1,0 +1,13 @@
+.message {
+  padding: 80px 24px;
+  text-align: center;
+  color: var(--gray-5);
+  font-size: 13px;
+}
+
+.retry {
+  padding: 8px 16px;
+  border: 1px solid var(--gray-3);
+  border-radius: 6px;
+  background: transparent;
+}
