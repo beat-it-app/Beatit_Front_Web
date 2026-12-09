@@ -1,30 +1,66 @@
 .hero {
-  padding: 40px 24px 24px;
+  position: relative;
+  height: 580px;
+  overflow: hidden;
   background: var(--gray-1);
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(12px);
+  transform: scale(1.1);
+}
+
+.hero::after {
+  position: absolute;
+  inset: 0;
+  background: rgb(5 5 5 / 80%);
+  content: '';
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 30px var(--space-20) 5px;
+  color: var(--white);
   text-align: center;
 }
 
 .poster {
-  width: 46%;
-  margin: 0 auto 20px;
+  width: 242px;
+  aspect-ratio: 242 / 307;
+  border-radius: 2px;
+  background: #eeeeee;
 }
 
 .date {
-  margin: 0 0 6px;
-  color: var(--orange-1);
-  font: var(--text-semi-12);
+  margin: var(--space-24) 0 var(--space-10);
+  color: var(--orange-2);
+  font: var(--text-med-15);
 }
 
 .title {
-  margin: 0 0 10px;
-  font: var(--text-semi-16);
+  max-width: 100%;
+  margin: 0 0 var(--space-16);
+  overflow: hidden;
+  font: var(--text-bold-26);
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .dDay {
-  display: inline-block;
-  padding: 2px 10px;
-  border: 1px solid var(--orange-1);
-  border-radius: 999px;
-  color: var(--orange-1);
-  font: var(--text-semi-10);
+  padding: var(--space-4) var(--space-14);
+  border: 1px solid var(--orange-2);
+  border-radius: 24px;
+  color: var(--orange-2);
+  font: var(--text-reg-14);
 }

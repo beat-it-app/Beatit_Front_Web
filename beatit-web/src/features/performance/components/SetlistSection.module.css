@@ -8,8 +8,9 @@
 }
 
 .header h2 {
-  margin: 0 0 var(--space-10);
+  margin: 0 0 var(--space-12);
   font: var(--text-bold-22);
+  color: var(--white);
 }
 
 .noSetlist {
@@ -21,7 +22,7 @@
 .chips {
   display: flex;
   justify-content: center;
-  gap: var(--space-8);
+  gap: var(--space-4);
   overflow-x: auto;
 }
 
@@ -94,7 +95,7 @@
 }
 
 .artist {
-  margin-top: var(--space-4) !important;
+  margin-top: var(--space-8) !important;
   color: var(--gray-5);
   font: var(--text-med-14);
 }

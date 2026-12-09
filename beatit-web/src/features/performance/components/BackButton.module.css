@@ -1,0 +1,11 @@
+.back {
+  position: absolute;
+  top: var(--space-8);
+  left: var(--space-4);
+  z-index: 2;
+  display: flex;
+  padding: var(--space-12);
+  border: 0;
+  background: transparent;
+  color: var(--white);
+}

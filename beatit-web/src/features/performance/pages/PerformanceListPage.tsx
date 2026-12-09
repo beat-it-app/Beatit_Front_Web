@@ -1,9 +1,12 @@
-import { useState, type FormEvent } from 'react'
-import { Chip } from '@/shared/ui/Chip'
+import { useEffect, useState } from 'react'
+import searchIcon from '@/assets/icons/etc/search.svg'
+import { Toggle } from '@/shared/ui/Toggle'
 import { PerformanceCard } from '../components/PerformanceCard'
 import { usePerformanceList } from '../hooks/usePerformanceList'
 import type { PerformanceFilter } from '../types'
 import styles from './PerformanceListPage.module.css'
+
+const SEARCH_DEBOUNCE_MS = 300
 
 const FILTERS: { value: PerformanceFilter; label: string }[] = [
   { value: 'ALL', label: '전체 보기' },
@@ -17,45 +20,46 @@ export function PerformanceListPage() {
   const [keyword, setKeyword] = useState('')
   const { entries, hasNext, status, loadMore, retry } = usePerformanceList(filter, keyword)
 
-  function handleSearch(event: FormEvent) {
-    event.preventDefault()
-    setKeyword(keywordInput.trim())
-  }
+  useEffect(() => {
+    const timer = setTimeout(() => setKeyword(keywordInput.trim()), SEARCH_DEBOUNCE_MS)
+    return () => clearTimeout(timer)
+  }, [keywordInput])
 
   return (
     <div className={styles.page}>
-      <h1 className={styles.heading}>공연</h1>
-
-      <form className={styles.search} onSubmit={handleSearch}>
+      <form className={styles.search} role="search" onSubmit={(event) => event.preventDefault()}>
         <input
           value={keywordInput}
           onChange={(event) => setKeywordInput(event.target.value)}
-          placeholder="공연 제목을 검색해보세요"
+          placeholder="검색어를 입력하세요."
           aria-label="공연 검색"
         />
+        <button type="submit" aria-label="검색">
+          <img src={searchIcon} alt="" width={24} height={24} />
+        </button>
       </form>
 
       <div className={styles.filters}>
         {FILTERS.map(({ value, label }) => (
-          <Chip key={value} selected={filter === value} onClick={() => setFilter(value)}>
+          <Toggle key={value} selected={filter === value} onClick={() => setFilter(value)}>
             {label}
-          </Chip>
+          </Toggle>
         ))}
       </div>
 
       {status === 'error' && (
-        <p className={styles.message}>
-          공연 목록을 불러오지 못했어요.{' '}
-          <button type="button" onClick={retry}>
+        <div className={styles.message}>
+          <p className={styles.error}>공연 목록을 불러오지 못했습니다.</p>
+          <button type="button" className={styles.retry} onClick={retry}>
             다시 시도
           </button>
-        </p>
+        </div>
       )}
-      {status === 'ready' && entries.length === 0 && <p className={styles.message}>공연이 없어요.</p>}
+      {status === 'ready' && entries.length === 0 && <p className={styles.message}>조건에 맞는 공연이 없습니다.</p>}
 
       <div className={styles.grid}>
         {entries.map((entry) => (
-          <PerformanceCard key={entry.performancePublicId} entry={entry} />
+          <PerformanceCard key={entry.performancePublicId} entry={entry} showPastLabel={filter === 'ALL'} />
         ))}
       </div>
 

@@ -31,10 +31,11 @@ export function formatFullDateTime(iso: string): string {
   return `${year}년 ${month}월 ${day}일 (${weekday}) ${hour}:${minute}`
 }
 
-export function formatDDay(iso: string, now = new Date()): string | null {
+/** 앱 PerformanceHero의 D-Day 규칙: 기준일이 오늘이면 D-Day, 지났으면 D+n */
+export function formatDDay(iso: string, now = new Date()): string {
   const days = toKstClock(iso).dayNumber - toKstClock(now.toISOString()).dayNumber
-  if (days < 0) return null
-  return days === 0 ? 'D-DAY' : `D-${days}`
+  if (days === 0) return 'D-Day'
+  return days > 0 ? `D-${days}` : `D+${-days}`
 }
 
 export const formatWon = (amount: number) => `${amount.toLocaleString('ko-KR')}원`

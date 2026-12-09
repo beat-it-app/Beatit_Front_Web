@@ -49,6 +49,7 @@ export interface PerformanceDetail {
   bookingDeadline: string | null
   bookingLink: string | null
   hostName: string
+  hostContact: string | null
   hostLink: string | null
   detailImages: PerformanceFile[]
   detailInfo: string | null

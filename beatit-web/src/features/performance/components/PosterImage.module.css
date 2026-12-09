@@ -1,7 +1,10 @@
-.image,
-.placeholder {
+.image {
   display: block;
-  aspect-ratio: 3 / 4;
   object-fit: cover;
-  background: var(--gray-8);
+}
+
+.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }

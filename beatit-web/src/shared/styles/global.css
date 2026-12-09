@@ -19,6 +19,8 @@ body {
   font: var(--text-reg-14);
   letter-spacing: -0.32px;
   -webkit-font-smoothing: antialiased;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
 a {

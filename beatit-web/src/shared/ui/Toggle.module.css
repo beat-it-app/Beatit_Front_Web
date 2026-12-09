@@ -1,0 +1,19 @@
+.toggle {
+  padding: 6px var(--space-12);
+  border: 1px solid var(--gray-4);
+  border-radius: var(--radius-pill);
+  background: var(--white);
+  color: var(--gray-1);
+  font: var(--text-reg-14);
+  white-space: nowrap;
+  transition:
+    background 160ms ease-out,
+    border-color 160ms ease-out,
+    color 160ms ease-out;
+}
+
+.selected {
+  border-color: var(--orange-2);
+  background: var(--orange-6);
+  color: var(--orange-2);
+}

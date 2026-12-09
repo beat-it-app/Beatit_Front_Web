@@ -1,57 +1,86 @@
 .page {
-  padding: 32px 20px 24px;
+  flex: 1;
+  padding: var(--space-20) 0 var(--space-40);
+  background: var(--white);
+  color: var(--black);
 }
 
-.heading {
-  margin: 0 0 20px;
-  font-size: 18px;
+.search {
+  display: flex;
+  align-items: center;
+  height: 45px;
+  margin: 0 var(--space-20);
+  padding: 0 var(--space-16);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: var(--gray-8);
+}
+
+.search:focus-within {
+  border-color: var(--gray-1);
 }
 
 .search input {
-  width: 100%;
-  height: 40px;
-  padding: 0 14px;
-  border: 1px solid var(--gray-2);
-  border-radius: 6px;
-  background: var(--gray-1);
-  color: var(--white);
-  font: inherit;
-  font-size: 13px;
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--black);
+  font: var(--text-reg-18);
+}
+
+.search input::placeholder {
+  color: var(--gray-5);
+}
+
+.search button {
+  display: flex;
+  padding: 0;
+  border: 0;
+  background: transparent;
 }
 
 .filters {
   display: flex;
-  gap: 8px;
-  margin: 16px 0 24px;
-  overflow-x: auto;
+  justify-content: flex-end;
+  gap: var(--space-8);
+  margin: var(--space-10) var(--space-20) var(--space-16);
 }
 
 .grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 24px 14px;
+  gap: var(--space-20);
+  padding: 0 var(--space-20);
 }
 
 .message {
-  padding: 40px 0;
-  color: var(--gray-5);
-  font-size: 13px;
+  padding: var(--space-40) var(--space-20);
+  color: var(--gray-4);
+  font: var(--text-med-14);
   text-align: center;
 }
 
-.message button {
+.error {
+  margin: 0 0 var(--space-8);
+  color: var(--error);
+}
+
+.retry {
   border: 0;
   background: none;
   color: var(--orange-1);
-  text-decoration: underline;
+  font: var(--text-med-14);
 }
 
 .more {
   display: block;
-  margin: 32px auto 0;
-  padding: 10px 28px;
-  border: 1px solid var(--gray-3);
-  border-radius: 999px;
-  background: transparent;
-  font-size: 12px;
+  margin: var(--space-30) auto 0;
+  padding: var(--space-8) var(--space-14);
+  border: 1px solid var(--gray-7);
+  border-radius: var(--radius-pill);
+  background: var(--white);
+  color: var(--gray-3);
+  font: var(--text-med-14);
 }

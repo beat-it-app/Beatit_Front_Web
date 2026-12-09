@@ -1,36 +1,52 @@
 .card {
   display: block;
+  color: var(--black);
   text-decoration: none;
+}
+
+.posterFrame {
+  position: relative;
+  aspect-ratio: 165 / 210;
 }
 
 .poster {
   width: 100%;
-  border-radius: 6px;
+  height: 100%;
+  border: 1px solid var(--gray-6);
+  border-radius: var(--radius-sm);
+  background: var(--gray-8);
 }
 
-.info {
-  padding-top: 10px;
+.dimmed {
+  opacity: 0.5;
+}
+
+.pastLabel {
+  position: absolute;
+  right: var(--space-8);
+  bottom: var(--space-8);
+  padding: var(--space-4) var(--space-8);
+  background: var(--white);
+  color: var(--gray-2);
+  font: var(--text-med-11);
 }
 
 .date {
-  margin: 0 0 4px;
-  color: var(--orange-1);
-  font-size: 12px;
-  font-weight: 600;
+  margin: var(--space-8) 0 0;
+  overflow: hidden;
+  color: var(--gray-4);
+  font: var(--text-reg-15);
+  line-height: 1.2;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .title {
-  margin: 0;
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.pastBadge {
-  display: inline-block;
-  margin-bottom: 6px;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: var(--gray-2);
-  color: var(--gray-6);
-  font-size: 10px;
+  display: -webkit-box;
+  margin: var(--space-4) 0 0;
+  overflow: hidden;
+  font: var(--text-semi-18);
+  line-height: 1.25;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }

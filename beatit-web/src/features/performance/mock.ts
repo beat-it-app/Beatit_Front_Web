@@ -30,6 +30,7 @@ const detail = (id: string, title: string, days: number): PerformanceDetail => (
   bookingDeadline: daysFromNow(days - 1),
   bookingLink: 'https://example.com/booking',
   hostName: '노영서',
+  hostContact: '010-1234-5678',
   hostLink: 'https://instagram.com',
   detailImages: [],
   detailInfo: '공연 시작 30분 전부터 입장이 가능합니다.\n음료 반입은 불가합니다.',
