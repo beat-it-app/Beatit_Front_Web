@@ -39,6 +39,7 @@ function InvitationView({ publicId, invitation }: InvitationViewProps) {
   const [entered, setEntered] = useState(false)
   const [expanded, setExpanded] = useState(false)
   const [faceIndex, setFaceIndex] = useState(0)
+  const [touched, setTouched] = useState(false)
   const [saveError, setSaveError] = useState<string | null>(null)
 
   const setlist = invitation.setlist ?? []
@@ -46,6 +47,12 @@ function InvitationView({ publicId, invitation }: InvitationViewProps) {
 
   const handleEntered = useCallback(() => setEntered(true), [])
   const onLastTicket = faceIndex === LAST_TICKET_INDEX
+  const hinting = entered && !touched
+
+  function handleFaceChange(index: number) {
+    setFaceIndex(index)
+    setTouched(true)
+  }
 
   useEffect(() => {
     if (onLastTicket) return
@@ -105,11 +112,12 @@ function InvitationView({ publicId, invitation }: InvitationViewProps) {
         <InvitationHero
           invitation={invitation}
           faceIndex={faceIndex}
-          onFaceChange={setFaceIndex}
+          hinting={!touched}
+          onFaceChange={handleFaceChange}
           onEntered={handleEntered}
         />
       </div>
-      <ScrollArrow expanded={expanded} onClick={toggleScroll} />
+      <ScrollArrow expanded={expanded} pulsing={hinting} onClick={toggleScroll} />
       <InvitationActions
         status={actionsStatus}
         hasSetlist={teamsWithSongs.length > 0}

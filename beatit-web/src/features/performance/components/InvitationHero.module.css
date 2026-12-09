@@ -4,7 +4,9 @@
   align-items: center;
   justify-content: center;
   gap: clamp(24px, 5svh, 40px);
-  height: calc(100svh - var(--invitation-top-bar) - var(--invitation-arrow) - var(--invitation-actions-peek));
+  height: calc(
+    100svh - var(--invitation-top-bar) - var(--invitation-arrow) - var(--invitation-actions-peek)
+  );
   min-height: 520px;
   overflow: hidden;
 }
@@ -34,4 +36,14 @@
   opacity: 1;
   pointer-events: auto;
   transform: none;
+}
+
+.hint {
+  animation: ticket-hint 1600ms ease-in-out infinite;
+}
+
+@keyframes ticket-hint {
+  50% {
+    filter: saturate(0.7) brightness(1.4);
+  }
 }

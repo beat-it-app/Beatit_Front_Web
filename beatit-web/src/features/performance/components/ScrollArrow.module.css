@@ -25,3 +25,16 @@
 .flipped {
   transform: rotate(180deg);
 }
+
+.hint {
+  --hint-rise: clamp(16px, 3.5svh, 30px);
+
+  animation: arrow-hint 1600ms ease-in-out infinite;
+}
+
+@keyframes arrow-hint {
+  50% {
+    filter: brightness(0.45);
+    transform: translateY(calc(var(--hint-rise) * -1));
+  }
+}
