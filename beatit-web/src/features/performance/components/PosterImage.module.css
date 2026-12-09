@@ -1,0 +1,10 @@
+.image {
+  display: block;
+  object-fit: cover;
+}
+
+.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

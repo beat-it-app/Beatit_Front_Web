@@ -1,0 +1,49 @@
+.footer {
+  padding: var(--space-60) var(--space-24);
+  background: var(--black);
+  color: var(--gray-4);
+  font: var(--text-reg-11);
+  line-height: 1.8;
+  text-align: center;
+}
+
+.footer p {
+  margin: 0;
+}
+
+.footer br {
+  display: block;
+  margin-bottom: var(--space-8);
+  content: "";
+}
+
+.logo {
+  width: 140px;
+  margin-bottom: var(--space-10);
+}
+
+.text_bold {
+  color: var(--gray-5);
+  font: var(--text-reg-11);
+  font-weight: 600;
+  line-height: 1.8;
+}
+
+.text_bold span {
+  color: var(--gray-4);
+  font-weight: 400;
+}
+
+.text {
+  color: var(--gray-4);
+}
+
+.brand {
+  margin-top: var(--space-10) !important;
+  color: var(--gray-5);
+  font: var(--text-med-18);
+}
+
+.brand strong {
+  font-weight: 700;
+}

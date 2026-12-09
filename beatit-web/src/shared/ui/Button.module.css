@@ -1,0 +1,28 @@
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  width: 100%;
+  height: 50px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  font: var(--text-semi-16);
+  letter-spacing: 0;
+}
+
+.primary {
+  background: var(--orange-1);
+  color: var(--white);
+}
+
+.darkGray {
+  background: var(--gray-1);
+  color: var(--white);
+}
+
+.button:disabled {
+  background: var(--gray-7);
+  color: var(--gray-4);
+  cursor: not-allowed;
+}

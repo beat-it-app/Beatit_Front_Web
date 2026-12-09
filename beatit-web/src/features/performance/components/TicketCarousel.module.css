@@ -1,0 +1,16 @@
+.carousel {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.ticket {
+  position: absolute;
+  top: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  transform-origin: bottom center;
+}

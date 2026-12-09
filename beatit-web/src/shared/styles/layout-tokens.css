@@ -1,0 +1,26 @@
+/* 출처: Flutter lib/src/core/theme/app_spacing.dart, app_radius.dart */
+:root {
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-14: 14px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-28: 28px;
+  --space-30: 30px;
+  --space-40: 40px;
+  --space-50: 50px;
+  --space-55: 55px;
+  --space-60: 60px;
+  --space-70: 70px;
+  --radius-xs: 3px;
+  --radius-sm: 5px;
+  --radius-md: 5.72px;
+  --radius-lg: 6px;
+  --radius-xl: 10px;
+  --radius-xxl: 15px;
+  --radius-xxxl: 20px;
+  --radius-pill: 999px;
+}

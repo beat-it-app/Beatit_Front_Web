@@ -1,0 +1,21 @@
+.column {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--column-width);
+  min-height: 100vh;
+  margin: 0 auto;
+  background: var(--black);
+}
+
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+@media (min-width: 431px) {
+  .column {
+    box-shadow: 0 0 0 1px var(--gray-1);
+  }
+}

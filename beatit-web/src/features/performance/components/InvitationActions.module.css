@@ -1,0 +1,15 @@
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-16) var(--space-16) var(--space-40);
+  transition: opacity 320ms ease;
+}
+
+.hidden {
+  opacity: 0;
+}
+
+.inactive {
+  opacity: 0.3;
+}

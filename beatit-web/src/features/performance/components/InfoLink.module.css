@@ -1,0 +1,11 @@
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  color: var(--orange-2);
+}
+
+.text {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}

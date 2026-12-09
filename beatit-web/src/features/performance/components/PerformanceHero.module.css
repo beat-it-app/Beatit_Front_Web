@@ -1,0 +1,69 @@
+.hero {
+  --app-bar: 56px;
+  --poster-gap: clamp(16px, 3.5svh, 30px);
+
+  position: relative;
+  height: 70svh;
+  min-height: 460px;
+  overflow: hidden;
+  background: var(--gray-1);
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(12px);
+  transform: scale(1.1);
+}
+
+.hero::after {
+  position: absolute;
+  inset: 0;
+  background: rgb(5 5 5 / 80%);
+  content: '';
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  padding: calc(var(--app-bar) + var(--poster-gap)) var(--space-20) 5px;
+  color: var(--white);
+  text-align: center;
+}
+
+.poster {
+  height: clamp(180px, calc(70svh - var(--app-bar) - var(--poster-gap) - 190px), 307px);
+  aspect-ratio: 242 / 307;
+  border-radius: 2px;
+  background: #eeeeee;
+}
+
+.date {
+  margin: var(--space-24) 0 var(--space-10);
+  color: var(--orange-2);
+  font: var(--text-med-15);
+}
+
+.title {
+  max-width: 100%;
+  margin: 0 0 var(--space-16);
+  overflow: hidden;
+  font: var(--text-bold-26);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.dDay {
+  padding: var(--space-4) var(--space-14);
+  border: 1px solid var(--orange-2);
+  border-radius: 24px;
+  color: var(--orange-2);
+  font: var(--text-reg-14);
+}

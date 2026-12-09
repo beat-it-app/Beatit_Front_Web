@@ -1,0 +1,21 @@
+.page {
+  --invitation-top-bar: 56px;
+  --invitation-arrow: 80px;
+  --invitation-actions-peek: 40px;
+
+  padding-bottom: var(--space-20);
+}
+
+.error {
+  margin: 0 var(--space-16) var(--space-16);
+  color: var(--error-night);
+  font: var(--text-reg-12);
+  text-align: center;
+}
+
+.exports {
+  position: fixed;
+  top: 0;
+  left: -10000px;
+  pointer-events: none;
+}

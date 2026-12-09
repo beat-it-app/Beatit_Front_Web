@@ -1,0 +1,11 @@
+.share {
+  position: absolute;
+  top: var(--space-8);
+  right: var(--space-8);
+  z-index: 2;
+  display: flex;
+  padding: var(--space-12);
+  border: 0;
+  background: transparent;
+  color: var(--white);
+}
