@@ -1,0 +1,27 @@
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 80px;
+  background: var(--black);
+}
+
+.button {
+  padding: var(--space-8);
+  border: 0;
+  background: transparent;
+}
+
+.arrow {
+  display: block;
+  width: 36px;
+  height: 36px;
+  transition: transform 320ms cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+
+.flipped {
+  transform: rotate(180deg);
+}

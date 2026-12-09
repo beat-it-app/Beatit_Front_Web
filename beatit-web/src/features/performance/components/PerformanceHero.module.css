@@ -1,0 +1,30 @@
+.hero {
+  padding: 40px 24px 24px;
+  background: var(--gray-1);
+  text-align: center;
+}
+
+.poster {
+  width: 46%;
+  margin: 0 auto 20px;
+}
+
+.date {
+  margin: 0 0 6px;
+  color: var(--orange-1);
+  font: var(--text-semi-12);
+}
+
+.title {
+  margin: 0 0 10px;
+  font: var(--text-semi-16);
+}
+
+.dDay {
+  display: inline-block;
+  padding: 2px 10px;
+  border: 1px solid var(--orange-1);
+  border-radius: 999px;
+  color: var(--orange-1);
+  font: var(--text-semi-10);
+}

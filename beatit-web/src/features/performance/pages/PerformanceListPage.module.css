@@ -1,0 +1,57 @@
+.page {
+  padding: 32px 20px 24px;
+}
+
+.heading {
+  margin: 0 0 20px;
+  font-size: 18px;
+}
+
+.search input {
+  width: 100%;
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--gray-2);
+  border-radius: 6px;
+  background: var(--gray-1);
+  color: var(--white);
+  font: inherit;
+  font-size: 13px;
+}
+
+.filters {
+  display: flex;
+  gap: 8px;
+  margin: 16px 0 24px;
+  overflow-x: auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px 14px;
+}
+
+.message {
+  padding: 40px 0;
+  color: var(--gray-5);
+  font-size: 13px;
+  text-align: center;
+}
+
+.message button {
+  border: 0;
+  background: none;
+  color: var(--orange-1);
+  text-decoration: underline;
+}
+
+.more {
+  display: block;
+  margin: 32px auto 0;
+  padding: 10px 28px;
+  border: 1px solid var(--gray-3);
+  border-radius: 999px;
+  background: transparent;
+  font-size: 12px;
+}

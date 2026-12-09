@@ -1,0 +1,40 @@
+/* 출처: Flutter lib/src/core/theme/app_fonts.dart (FontStyles). 사용법: font: var(--text-semi-14); */
+:root {
+  --text-exbold-16: 800 16px var(--font-family);
+  --text-bold-46: 700 46px var(--font-family);
+  --text-bold-34: 700 34px var(--font-family);
+  --text-bold-28: 700 28px var(--font-family);
+  --text-bold-26: 700 26px var(--font-family);
+  --text-bold-22: 700 22px var(--font-family);
+  --text-bold-20: 700 20px var(--font-family);
+  --text-bold-18: 700 18px var(--font-family);
+  --text-bold-17: 700 17px var(--font-family);
+  --text-bold-14: 700 14px var(--font-family);
+  --text-semi-28: 600 28px var(--font-family);
+  --text-semi-24: 600 24px var(--font-family);
+  --text-semi-22: 600 22px var(--font-family);
+  --text-semi-20: 600 20px var(--font-family);
+  --text-semi-18: 600 18px var(--font-family);
+  --text-semi-16: 600 16px var(--font-family);
+  --text-semi-15: 600 15px var(--font-family);
+  --text-semi-14: 600 14px var(--font-family);
+  --text-semi-12: 600 12px var(--font-family);
+  --text-semi-10: 600 10px var(--font-family);
+  --text-med-20: 500 20px var(--font-family);
+  --text-med-18: 500 18px var(--font-family);
+  --text-med-17: 500 17px var(--font-family);
+  --text-med-16: 500 16px var(--font-family);
+  --text-med-15: 500 15px var(--font-family);
+  --text-med-14: 500 14px var(--font-family);
+  --text-med-12: 500 12px var(--font-family);
+  --text-med-11: 500 11px var(--font-family);
+  --text-reg-22: 400 22px var(--font-family);
+  --text-reg-20: 400 20px var(--font-family);
+  --text-reg-18: 400 18px var(--font-family);
+  --text-reg-17: 400 17px var(--font-family);
+  --text-reg-16: 400 16px var(--font-family);
+  --text-reg-15: 400 15px var(--font-family);
+  --text-reg-14: 400 14px var(--font-family);
+  --text-reg-12: 400 12px var(--font-family);
+  --text-reg-11: 400 11px var(--font-family);
+}

@@ -1,0 +1,32 @@
+@import "./fonts.css";
+@import "./colors.css";
+@import "./layout-tokens.css";
+@import "./typography.css";
+
+:root {
+  --column-width: 430px;
+  --font-family: "Pretendard", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--black);
+  color: var(--white);
+  font: var(--text-reg-14);
+  letter-spacing: -0.32px;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}

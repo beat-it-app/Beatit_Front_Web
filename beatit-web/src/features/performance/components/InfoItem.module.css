@@ -1,0 +1,23 @@
+.item {
+  margin-bottom: var(--space-24);
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  margin: 0 0 var(--space-8);
+  color: var(--gray-4);
+  font: var(--text-med-12);
+}
+
+.content {
+  color: var(--black);
+  font: var(--text-reg-14);
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+.content a {
+  color: var(--orange-1);
+}

@@ -1,0 +1,126 @@
+.header {
+  position: sticky;
+  top: 80px;
+  z-index: 2;
+  padding: var(--space-12) var(--space-16) var(--space-8);
+  background: var(--black);
+  text-align: center;
+}
+
+.header h2 {
+  margin: 0 0 var(--space-10);
+  font: var(--text-bold-22);
+}
+
+.noSetlist {
+  margin: 0;
+  color: var(--gray-4);
+  font: var(--text-reg-14);
+}
+
+.chips {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-8);
+  overflow-x: auto;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.song {
+  padding: var(--space-12) var(--space-16);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.number {
+  min-width: 6px;
+  font: var(--text-med-14);
+}
+
+.cover {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: var(--gray-1);
+}
+
+.cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.coverFallback {
+  color: var(--white);
+  opacity: 0.4;
+}
+
+.play {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: rgb(5 5 5 / 45%);
+  color: var(--white);
+}
+
+.text {
+  min-width: 0;
+}
+
+.text p {
+  margin: 0;
+}
+
+.songTitle {
+  font: var(--text-med-18);
+}
+
+.artist {
+  margin-top: var(--space-4) !important;
+  color: var(--gray-5);
+  font: var(--text-med-14);
+}
+
+.description {
+  margin: var(--space-8) 0 0 18px;
+  color: var(--gray-5);
+  font: var(--text-med-14);
+  line-height: 1.4;
+  white-space: pre-line;
+}
+
+.more {
+  display: block;
+  margin: var(--space-12) auto var(--space-16);
+  padding: var(--space-8) var(--space-14);
+  border: 1px solid var(--gray-5);
+  border-radius: var(--radius-pill);
+  background: var(--black);
+  color: var(--white);
+  font: var(--text-med-12);
+}
+
+.empty {
+  padding: var(--space-50) var(--space-16);
+  color: var(--gray-4);
+  font: var(--text-reg-14);
+  text-align: center;
+}

@@ -1,0 +1,36 @@
+.card {
+  display: block;
+  text-decoration: none;
+}
+
+.poster {
+  width: 100%;
+  border-radius: 6px;
+}
+
+.info {
+  padding-top: 10px;
+}
+
+.date {
+  margin: 0 0 4px;
+  color: var(--orange-1);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.pastBadge {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--gray-2);
+  color: var(--gray-6);
+  font-size: 10px;
+}

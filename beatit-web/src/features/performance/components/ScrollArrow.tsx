@@ -1,0 +1,19 @@
+import arrows from '@/assets/icons/performance/arrows.svg'
+import styles from './ScrollArrow.module.css'
+
+interface ScrollArrowProps {
+  expanded: boolean
+  onClick: () => void
+}
+
+/** 화면 위쪽에 붙어 다니며 셋리스트로 내려가거나 맨 위로 올라가는 화살표. */
+export function ScrollArrow({ expanded, onClick }: ScrollArrowProps) {
+  const label = expanded ? '초대장 맨 위로' : '공연 셋리스트 보기'
+  return (
+    <div className={styles.bar}>
+      <button type="button" className={styles.button} aria-label={label} title={label} onClick={onClick}>
+        <img className={`${styles.arrow} ${expanded ? styles.flipped : ''}`} src={arrows} alt="" />
+      </button>
+    </div>
+  )
+}

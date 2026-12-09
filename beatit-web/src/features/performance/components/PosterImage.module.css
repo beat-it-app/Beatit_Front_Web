@@ -1,0 +1,7 @@
+.image,
+.placeholder {
+  display: block;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  background: var(--gray-8);
+}
