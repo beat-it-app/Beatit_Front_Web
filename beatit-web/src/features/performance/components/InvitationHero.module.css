@@ -1,19 +1,16 @@
 .hero {
-  position: relative;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  height: calc(100svh - 80px);
+  gap: clamp(24px, 5svh, 40px);
+  height: calc(100svh - var(--invitation-top-bar) - var(--invitation-arrow) - var(--invitation-actions-peek));
   min-height: 520px;
   overflow: hidden;
 }
 
 .heading {
-  position: absolute;
-  top: 38px;
-  right: var(--space-12);
-  left: var(--space-12);
-  margin: 0;
+  margin: 0 var(--space-12);
   font: var(--text-bold-22);
   line-height: 1.4;
   text-align: center;
@@ -25,7 +22,6 @@
 
 .ticketArea {
   width: 100%;
-  padding-top: 52px;
   opacity: 0;
   pointer-events: none;
   transform: translateY(40%);

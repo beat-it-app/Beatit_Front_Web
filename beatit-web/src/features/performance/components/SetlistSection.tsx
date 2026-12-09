@@ -57,25 +57,32 @@ export function SetlistSection({ setlist }: { setlist: SetlistTeam[] }) {
         )}
       </header>
 
-      {songs.length === 0 ? (
-        <p className={styles.empty}>아직 공개된 공연 곡 목록이 없습니다.</p>
-      ) : (
-        <ol className={styles.list}>
-          {visibleSongs.map((song, index) => (
-            <SongItem
-              key={index}
-              number={index + 1}
-              song={song}
-              playing={playingUrl !== null && playingUrl === song.musicPreviewUrl}
-              onTogglePreview={togglePreview}
-            />
-          ))}
-        </ol>
-      )}
+      <div className={styles.songs}>
+        {songs.length === 0 ? (
+          <p className={styles.empty}>아직 공개된 공연 곡 목록이 없습니다.</p>
+        ) : (
+          <ol className={styles.list}>
+            {visibleSongs.map((song, index) => (
+              <SongItem
+                key={index}
+                number={index + 1}
+                song={song}
+                playing={playingUrl !== null && playingUrl === song.musicPreviewUrl}
+                onTogglePreview={togglePreview}
+              />
+            ))}
+          </ol>
+        )}
+      </div>
 
       {songs.length > VISIBLE_SONG_LIMIT && (
         <button type="button" className={styles.more} onClick={() => setShowAll((value) => !value)}>
           {showAll ? "접기" : "더보기"}
+          <Icon
+            name="performance/down_arrow"
+            size={13}
+            className={`${styles.moreArrow} ${showAll ? styles.flipped : ""}`}
+          />
         </button>
       )}
     </section>

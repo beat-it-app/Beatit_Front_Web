@@ -7,12 +7,13 @@ const ENTRANCE_DELAY_MS = 1000
 
 interface InvitationHeroProps {
   invitation: PerformanceInvitation
+  faceIndex: number
+  onFaceChange: (index: number) => void
   onEntered: () => void
 }
 
 /** 안내 문구는 바로 보이고, 1초 뒤 티켓이 아래에서 올라온다. */
-export function InvitationHero({ invitation, onEntered }: InvitationHeroProps) {
-  const [faceIndex, setFaceIndex] = useState(0)
+export function InvitationHero({ invitation, faceIndex, onFaceChange, onEntered }: InvitationHeroProps) {
   const [entered, setEntered] = useState(false)
 
   useEffect(() => {
@@ -33,7 +34,7 @@ export function InvitationHero({ invitation, onEntered }: InvitationHeroProps) {
         <strong>{isCover ? '모바일 초대장' : '공연 소개글'}</strong>을 확인해보세요!
       </h1>
       <div className={`${styles.ticketArea} ${entered ? styles.entered : ''}`}>
-        <TicketCarousel invitation={invitation} onFaceChange={setFaceIndex} />
+        <TicketCarousel invitation={invitation} onFaceChange={onFaceChange} />
       </div>
     </section>
   )

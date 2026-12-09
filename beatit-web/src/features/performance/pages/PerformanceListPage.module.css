@@ -1,5 +1,6 @@
 .page {
   flex: 1;
+  min-height: 100svh;
   padding: var(--space-20) 0 var(--space-40);
   background: var(--white);
   color: var(--black);

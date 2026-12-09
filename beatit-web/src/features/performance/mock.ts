@@ -87,6 +87,7 @@ export function mockInvitation(publicId: string): Promise<PerformanceInvitation>
       { teamName: '알사탕', musics: [song('Color'), song('Wish'), song('Sticky')] },
       { teamName: 'ABA', musics: [song('Color')] },
       { teamName: 'BBQ', musics: [song('Wish')] },
+      { teamName: '롱셋', musics: Array.from({ length: 12 }, (_, i) => song(`Song ${i + 1}`)) },
     ],
   })
 }

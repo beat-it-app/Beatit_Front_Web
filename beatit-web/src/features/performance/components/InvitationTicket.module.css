@@ -34,10 +34,10 @@
   color: var(--white);
   font: var(--text-med-12);
   text-align: center;
-  mask: radial-gradient(circle 8px at 0 calc(100% + 3px), transparent 7.5px, #000 8px) 0 0 / 32px
-    100% repeat-x;
-  -webkit-mask: radial-gradient(circle 8px at 0 calc(100% + 3px), transparent 7.5px, #000 8px) 0 0 /
-    32px 100% repeat-x;
+  mask: radial-gradient(circle 8px at 50% 100%, transparent 7.5px, #000 8px) 0 0 /
+    calc(100% / 6) 100% repeat-x;
+  -webkit-mask: radial-gradient(circle 8px at 50% 100%, transparent 7.5px, #000 8px) 0 0 /
+    calc(100% / 6) 100% repeat-x;
 }
 
 .caption {

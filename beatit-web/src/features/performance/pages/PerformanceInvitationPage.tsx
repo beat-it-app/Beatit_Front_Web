@@ -1,11 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { saveAsImage } from '@/shared/lib/saveImage'
+import { smoothScrollTo } from '@/shared/lib/smoothScroll'
 import { StateMessage } from '@/shared/ui/StateMessage'
-import { InvitationActions } from '../components/InvitationActions'
+import { InvitationActions, type InvitationActionsStatus } from '../components/InvitationActions'
 import { InvitationExport } from '../components/InvitationExport'
 import { InvitationHero } from '../components/InvitationHero'
+import { InvitationTopBar } from '../components/InvitationTopBar'
 import { ScrollArrow } from '../components/ScrollArrow'
+import { LAST_TICKET_INDEX } from '../components/TicketCarousel'
 import { SetlistSection } from '../components/SetlistSection'
 import { SetlistExport } from '../components/SetlistExport'
 import { usePerformanceInvitation } from '../hooks/usePerformanceInvitation'
@@ -35,12 +38,24 @@ function InvitationView({ publicId, invitation }: InvitationViewProps) {
   const setlistExportRefs = useRef<(HTMLDivElement | null)[]>([])
   const [entered, setEntered] = useState(false)
   const [expanded, setExpanded] = useState(false)
+  const [faceIndex, setFaceIndex] = useState(0)
   const [saveError, setSaveError] = useState<string | null>(null)
 
   const setlist = invitation.setlist ?? []
   const teamsWithSongs = setlist.filter((team) => team.musics.length > 0)
 
   const handleEntered = useCallback(() => setEntered(true), [])
+  const onLastTicket = faceIndex === LAST_TICKET_INDEX
+
+  useEffect(() => {
+    if (onLastTicket) return
+    smoothScrollTo(0)
+    const root = document.documentElement
+    root.style.overflow = 'hidden'
+    return () => {
+      root.style.overflow = ''
+    }
+  }, [onLastTicket])
 
   useEffect(() => {
     function syncArrowWithScroll() {
@@ -52,9 +67,8 @@ function InvitationView({ publicId, invitation }: InvitationViewProps) {
   }, [])
 
   function toggleScroll() {
-    if (!entered) return
-    const top = expanded ? 0 : (heroRef.current?.offsetHeight ?? 0)
-    window.scrollTo({ top, behavior: 'smooth' })
+    if (!entered || !onLastTicket) return
+    smoothScrollTo(expanded ? 0 : (heroRef.current?.offsetHeight ?? 0))
   }
 
   async function save(task: () => Promise<void>) {
@@ -81,13 +95,23 @@ function InvitationView({ publicId, invitation }: InvitationViewProps) {
       }
     })
 
+  let actionsStatus: InvitationActionsStatus = 'hidden'
+  if (onLastTicket) actionsStatus = expanded ? 'active' : 'inactive'
+
   return (
     <div className={styles.page}>
+      <InvitationTopBar />
       <div ref={heroRef}>
-        <InvitationHero invitation={invitation} onEntered={handleEntered} />
+        <InvitationHero
+          invitation={invitation}
+          faceIndex={faceIndex}
+          onFaceChange={setFaceIndex}
+          onEntered={handleEntered}
+        />
       </div>
       <ScrollArrow expanded={expanded} onClick={toggleScroll} />
       <InvitationActions
+        status={actionsStatus}
         hasSetlist={teamsWithSongs.length > 0}
         onSaveInvitation={saveInvitation}
         onSaveSetlist={saveSetlist}

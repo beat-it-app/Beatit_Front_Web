@@ -12,6 +12,10 @@
   box-sizing: border-box;
 }
 
+html {
+  scrollbar-color: var(--gray-3) var(--black);
+}
+
 body {
   margin: 0;
   background: var(--black);

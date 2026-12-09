@@ -1,4 +1,8 @@
 .page {
+  --invitation-top-bar: 56px;
+  --invitation-arrow: 80px;
+  --invitation-actions-peek: 40px;
+
   padding-bottom: var(--space-20);
 }
 

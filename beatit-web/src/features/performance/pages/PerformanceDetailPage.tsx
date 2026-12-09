@@ -7,6 +7,7 @@ import { DetailTabs } from '../components/DetailTabs'
 import { InfoItem } from '../components/InfoItem'
 import { InfoLink } from '../components/InfoLink'
 import { PerformanceHero } from '../components/PerformanceHero'
+import { ShareButton } from '../components/ShareButton'
 import { usePerformanceDetail } from '../hooks/usePerformanceDetail'
 import { formatTicketInfo } from '../lib/ticketInfo'
 import type { PerformanceDetail } from '../types'
@@ -28,6 +29,7 @@ function PerformanceDetailView({ performance }: { performance: PerformanceDetail
   return (
     <div className={styles.page}>
       <BackButton />
+      <ShareButton />
       <PerformanceHero performance={performance} />
       <DetailTabs labels={TAB_LABELS} selectedIndex={tabIndex} onChange={setTabIndex} />
       <div className={styles.body}>

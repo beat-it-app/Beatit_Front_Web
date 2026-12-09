@@ -1,6 +1,10 @@
 .hero {
+  --app-bar: 56px;
+  --poster-gap: clamp(16px, 3.5svh, 30px);
+
   position: relative;
-  height: 580px;
+  height: 70svh;
+  min-height: 460px;
   overflow: hidden;
   background: var(--gray-1);
 }
@@ -28,15 +32,14 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
   height: 100%;
-  padding: 30px var(--space-20) 5px;
+  padding: calc(var(--app-bar) + var(--poster-gap)) var(--space-20) 5px;
   color: var(--white);
   text-align: center;
 }
 
 .poster {
-  width: 242px;
+  height: clamp(180px, calc(70svh - var(--app-bar) - var(--poster-gap) - 190px), 307px);
   aspect-ratio: 242 / 307;
   border-radius: 2px;
   background: #eeeeee;

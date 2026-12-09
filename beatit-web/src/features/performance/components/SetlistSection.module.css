@@ -1,6 +1,6 @@
 .header {
   position: sticky;
-  top: 80px;
+  top: calc(var(--invitation-top-bar) + var(--invitation-arrow));
   z-index: 2;
   padding: var(--space-12) var(--space-16) var(--space-8);
   background: var(--black);
@@ -23,7 +23,14 @@
   display: flex;
   justify-content: center;
   gap: var(--space-4);
+  margin-bottom: var(--space-8);
   overflow-x: auto;
+}
+
+.songs {
+  --song-row-height: 84px;
+
+  min-height: calc(var(--song-row-height) * 5);
 }
 
 .list {
@@ -109,7 +116,10 @@
 }
 
 .more {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  width: fit-content;
   margin: var(--space-12) auto var(--space-16);
   padding: var(--space-8) var(--space-14);
   border: 1px solid var(--gray-5);
@@ -117,6 +127,14 @@
   background: var(--black);
   color: var(--white);
   font: var(--text-med-12);
+}
+
+.moreArrow {
+  transition: transform 240ms ease;
+}
+
+.flipped {
+  transform: rotate(180deg);
 }
 
 .empty {
