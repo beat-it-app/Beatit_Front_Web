@@ -1,10 +1,6 @@
-import { ShareButton } from './ShareButton'
-import styles from './InvitationTopBar.module.css'
+import { TopActionBar } from './TopActionBar'
 
+/** 더 이상 쓰지 않음: TopActionBar(placement="sticky")로 대체됨. 삭제 예정. */
 export function InvitationTopBar() {
-  return (
-    <header className={styles.bar}>
-      <ShareButton />
-    </header>
-  )
+  return <TopActionBar placement="sticky" />
 }

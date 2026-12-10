@@ -1,0 +1,62 @@
+/* 화면 전체를 어둡게 덮는 배경 */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-20);
+  background: rgb(5 5 5 / 55%);
+  animation: fade-in 160ms ease-out;
+}
+
+/* 가운데 흰 팝업 */
+.dialog {
+  width: min(100%, 440px);
+  padding: var(--space-30) var(--space-24) var(--space-20) var(--space-40);
+  border-radius: var(--radius-xxl);
+  background: var(--white);
+  color: var(--black);
+  animation: pop-in 180ms cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+.title {
+  margin: 0 0 var(--space-16);
+  font: var(--text-bold-17);
+}
+
+.message {
+  margin: 0;
+  font: var(--text-reg-15);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--space-30);
+}
+
+.confirm {
+  min-width: 60px;
+  height: 38px;
+  padding: 0 var(--space-16);
+  border: 0;
+  border-radius: var(--radius-xl);
+  background: var(--gray-1);
+  color: var(--white);
+  font: var(--text-med-15);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}

@@ -1,11 +1,1 @@
-.share {
-  position: absolute;
-  top: var(--space-8);
-  right: var(--space-8);
-  z-index: 2;
-  display: flex;
-  padding: var(--space-12);
-  border: 0;
-  background: transparent;
-  color: var(--white);
-}
+/* 버튼 모양은 TopActionBar.module.css의 .action에서 정한다. */

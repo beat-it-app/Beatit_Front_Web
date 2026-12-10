@@ -1,0 +1,23 @@
+/* 화면 아래쪽 가운데에 잠깐 떠 있다가 사라지는 알림 */
+.toast {
+  position: fixed;
+  bottom: calc(var(--space-40) + env(safe-area-inset-bottom));
+  left: 50%;
+  z-index: 100;
+  padding: var(--space-10) var(--space-16);
+  border-radius: var(--radius-pill);
+  background: rgb(47 47 47 / 95%);
+  color: var(--white);
+  font: var(--text-med-14);
+  white-space: nowrap;
+  pointer-events: none;
+  animation: toast-in 200ms ease-out;
+  transform: translateX(-50%);
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
+}

@@ -6,8 +6,8 @@ import { StateMessage } from '@/shared/ui/StateMessage'
 import { InvitationActions, type InvitationActionsStatus } from '../components/InvitationActions'
 import { InvitationExport } from '../components/InvitationExport'
 import { InvitationHero } from '../components/InvitationHero'
-import { InvitationTopBar } from '../components/InvitationTopBar'
 import { ScrollArrow } from '../components/ScrollArrow'
+import { TopActionBar } from '../components/TopActionBar'
 import { LAST_TICKET_INDEX } from '../components/TicketCarousel'
 import { SetlistSection } from '../components/SetlistSection'
 import { SetlistExport } from '../components/SetlistExport'
@@ -107,7 +107,7 @@ function InvitationView({ publicId, invitation }: InvitationViewProps) {
 
   return (
     <div className={styles.page}>
-      <InvitationTopBar />
+      <TopActionBar placement="sticky" />
       <div ref={heroRef}>
         <InvitationHero
           invitation={invitation}

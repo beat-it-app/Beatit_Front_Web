@@ -4,6 +4,13 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // 최소 너비 400px: 화면이 400px보다 좁은 폰에서는 400px로 그린 뒤 브라우저가 화면에 맞게 축소한다.
+      // (가로 스크롤 없이 웹과 같은 비율 유지. 값은 src/shared/styles/global.css의 --column-min-width와 맞출 것)
+      if (window.screen.width < 400) {
+        document.querySelector('meta[name="viewport"]').setAttribute('content', 'width=400')
+      }
+    </script>
     <title>Beat It 공연</title>
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Beat It 공연 초대장" />
