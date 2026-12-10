@@ -4,7 +4,8 @@
 @import "./typography.css";
 
 :root {
-  --column-width: 430px;
+  --column-width: 530px;
+  --column-min-width: 400px;
   --font-family: "Pretendard", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 

@@ -2,10 +2,18 @@
   display: flex;
   flex-direction: column;
   width: 100%;
+  min-width: var(--column-min-width);
   max-width: var(--column-width);
   min-height: 100vh;
   margin: 0 auto;
   background: var(--black);
+
+  /*
+   * 이 컬럼을 "컨테이너"로 만든다. 안쪽에서 cqw(컬럼 너비의 1%)를 쓸 수 있게 된다.
+   * vw는 브라우저 창 기준이라 데스크톱에서 너무 커지지만, cqw는 컬럼(최대 530px) 기준이라
+   * 휴대폰이든 데스크톱이든 같은 비율로 보인다.
+   */
+  container-type: inline-size;
 }
 
 .content {
@@ -14,7 +22,7 @@
   flex-direction: column;
 }
 
-@media (min-width: 431px) {
+@media (min-width: 531px) {
   .column {
     box-shadow: 0 0 0 1px var(--gray-1);
   }

@@ -1,14 +1,36 @@
+/*
+ * 티켓 크기는 CSS에서만 정한다. (가로:세로 = 5:8 고정)
+ * --ticket-h 하나만 정하면 너비는 aspect-ratio로, 안쪽 글자·여백은 InvitationTicket의 --u로 따라온다.
+ * cqw = AppLayout 컬럼 너비의 1%.
+ */
 .carousel {
+  /*
+   * 기본: 화면 높이의 50%. 단, 티켓 너비가 컬럼의 64%를 넘지 않게 한다.
+   * (64cqw 너비 → 높이는 × 8/5 = 102.4cqw)
+   * 430px 컬럼이면 최대 약 440px, 530px 컬럼이면 최대 약 543px 높이까지 커진다.
+   */
+  --ticket-h: clamp(300px, min(50svh, 102.4cqw), 543px);
+
   position: relative;
   display: flex;
   justify-content: center;
+  height: var(--ticket-h);
   touch-action: pan-y;
   user-select: none;
+}
+
+/* 키가 작은 화면(아이폰 SE 등): 문구·화살표 자리를 남기도록 조금 더 줄인다. */
+@media (max-height: 700px) {
+  .carousel {
+    --ticket-h: min(46svh, 102.4cqw);
+  }
 }
 
 .ticket {
   position: absolute;
   top: 0;
+  height: var(--ticket-h);
+  aspect-ratio: 5 / 8;
   padding: 0;
   border: 0;
   background: transparent;

@@ -7,8 +7,8 @@ import type {
   PerformanceList,
 } from './types'
 
-// 서버 주소가 없으면 mock.ts의 가짜 데이터를 사용한다
-const USE_MOCK = !import.meta.env.VITE_API_BASE_URL
+// .env의 VITE_USE_MOCK=true면 서버 대신 mock.ts의 가짜 데이터를 사용한다
+const USE_MOCK = import.meta.env.VITE_USE_MOCK === 'true'
 
 interface ListParams {
   filter: PerformanceFilter

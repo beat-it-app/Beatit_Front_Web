@@ -1,49 +1,154 @@
-.footer {
-  padding: var(--space-60) var(--space-24);
-  background: var(--black);
-  color: var(--gray-4);
-  font: var(--text-reg-11);
-  line-height: 1.8;
-  text-align: center;
-}
-
 .footer p {
   margin: 0;
 }
 
-.footer br {
-  display: block;
-  margin-bottom: var(--space-8);
-  content: "";
+/* ---------- 1. 앱 다운로드 CTA ---------- */
+.cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
+  padding: var(--space-50) var(--space-30);
+  overflow: hidden;
+  background: var(--white);
+  color: var(--black);
+}
+
+.ctaText {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-12);
+  padding-bottom: var(--space-40);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-8);
+  border-radius: var(--radius-sm);
+  background: var(--orange-6);
+  color: var(--orange-1);
+  font: var(--text-semi-12);
+}
+
+.question {
+  font: var(--text-reg-16);
+  line-height: 1.45;
+}
+
+.question strong {
+  font-weight: 700;
+}
+
+/* 살짝 기울어진 검은 버튼 두 개. 첫 번째는 왼쪽으로, 두 번째는 오른쪽으로 기울인다. */
+.stores {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-16);
+  min-width: 0;
+}
+
+.store {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  width: 200px;
+  max-width: 100%;
+  height: 42px;
+  padding: 0 var(--space-8) 0 var(--space-12);
+  letter-spacing: -0.4px;
+  border-radius: var(--radius-sm);
+  background: var(--black);
+  color: var(--white);
+  font: var(--text-semi-12);
+  white-space: nowrap;
+  text-decoration: none;
+  transform: rotate(-3deg);
+  transition: transform 200ms ease;
+}
+
+.store:nth-child(2) {
+  margin-right: calc(var(--space-12) * -1);
+  transform: rotate(3deg);
+}
+
+.store:hover {
+  transform: rotate(0deg) scale(1.03);
+}
+
+.storeArrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-pill);
+  background: var(--white);
+  color: var(--black);
+}
+
+/* 좁은 폰: 글씨와 버튼을 위아래로 쌓는다. */
+@media (max-width: 374px) {
+  .cta {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .stores {
+    align-items: center;
+  }
+}
+
+/* ---------- 2. 회사 정보 ---------- */
+.info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-60) var(--space-20) var(--space-70);
+  background: var(--black);
+  color: var(--gray-4);
+  font: var(--text-reg-11);
+  line-height: 1.7;
+  text-align: center;
 }
 
 .logo {
-  width: 140px;
-  margin-bottom: var(--space-10);
+  width: 130px;
 }
 
-.text_bold {
-  color: var(--gray-5);
-  font: var(--text-reg-11);
-  font-weight: 600;
-  line-height: 1.8;
+.socials {
+  display: flex;
+  gap: var(--space-14);
+  margin: var(--space-16) 0 var(--space-14);
 }
 
-.text_bold span {
-  color: var(--gray-4);
-  font-weight: 400;
+.socials a {
+  display: flex;
+  color: var(--white);
 }
 
-.text {
-  color: var(--gray-4);
+.company {
+  color: var(--white);
+  font: var(--text-reg-14);
 }
 
-.brand {
-  margin-top: var(--space-10) !important;
-  color: var(--gray-5);
-  font: var(--text-med-18);
-}
-
-.brand strong {
+.company a {
+  color: inherit;
   font-weight: 700;
+  text-decoration: none;
+}
+
+.notices {
+  margin: var(--space-20) 0 var(--space-16);
+}
+
+.copyright {
+  color: var(--gray-4);
+  font: var(--text-reg-12);
 }
