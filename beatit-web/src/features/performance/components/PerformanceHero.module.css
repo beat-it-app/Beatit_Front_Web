@@ -3,8 +3,6 @@
   --poster-gap: clamp(16px, 3.5svh, 30px);
 
   position: relative;
-  height: 70svh;
-  min-height: 460px;
   overflow: hidden;
   background: var(--gray-1);
 }
@@ -32,14 +30,17 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  height: 100%;
-  padding: calc(var(--app-bar) + var(--poster-gap)) var(--space-20) 5px;
+  padding: calc(var(--app-bar) + var(--poster-gap)) var(--space-20) var(--space-40);
   color: var(--white);
   text-align: center;
 }
 
+/*
+ * 포스터 크기는 컬럼 "너비" 기준으로 정한다. (242:307 비율 고정)
+ * 컬럼의 56% (430px 컬럼에서 242px, 530px 컬럼에서 297px).
+ */
 .poster {
-  height: clamp(180px, calc(70svh - var(--app-bar) - var(--poster-gap) - 190px), 307px);
+  width: 56cqw;
   aspect-ratio: 242 / 307;
   border-radius: 2px;
   background: #eeeeee;
@@ -66,4 +67,11 @@
   border-radius: 24px;
   color: var(--orange-2);
   font: var(--text-reg-14);
+}
+
+/* 키가 작은 화면(아이폰 SE 등): 탭 메뉴가 첫 화면에 보이도록 포스터를 조금 줄인다. */
+@media (max-height: 700px) {
+  .poster {
+    width: min(56cqw, 30svh);
+  }
 }

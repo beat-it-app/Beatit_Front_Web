@@ -2,12 +2,11 @@ import { useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { formatFullDateTime } from '@/shared/lib/format'
 import { StateMessage } from '@/shared/ui/StateMessage'
-import { BackButton } from '../components/BackButton'
 import { DetailTabs } from '../components/DetailTabs'
 import { InfoItem } from '../components/InfoItem'
 import { InfoLink } from '../components/InfoLink'
 import { PerformanceHero } from '../components/PerformanceHero'
-import { ShareButton } from '../components/ShareButton'
+import { TopActionBar } from '../components/TopActionBar'
 import { usePerformanceDetail } from '../hooks/usePerformanceDetail'
 import { formatTicketInfo } from '../lib/ticketInfo'
 import type { PerformanceDetail } from '../types'
@@ -28,8 +27,7 @@ function PerformanceDetailView({ performance }: { performance: PerformanceDetail
 
   return (
     <div className={styles.page}>
-      <BackButton />
-      <ShareButton />
+      <TopActionBar placement="overlay" />
       <PerformanceHero performance={performance} />
       <DetailTabs labels={TAB_LABELS} selectedIndex={tabIndex} onChange={setTabIndex} />
       <div className={styles.body}>

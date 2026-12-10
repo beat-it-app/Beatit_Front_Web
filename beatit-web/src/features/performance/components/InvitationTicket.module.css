@@ -1,10 +1,23 @@
+/*
+ * 티켓 크기가 화면마다 달라져도 안쪽 비율은 항상 같게 보이도록,
+ * 모든 길이를 "티켓 높이 440px 기준 디자인 값 × --u"로 쓴다.
+ *
+ * - container-type: size  → 이 요소를 "컨테이너"로 만든다.
+ * - 100cqh               → 컨테이너(티켓) 높이의 100%.
+ * - --u = 100cqh / 440    → 기준 디자인에서의 1px. 티켓이 220px이면 --u는 0.5px이 된다.
+ */
 .ticket {
+  container-type: size;
+
   display: flex;
   text-align: left;
   flex-direction: column;
   width: 100%;
   height: 100%;
   filter: drop-shadow(5px 0 4px rgb(0 0 0 / 31%));
+
+  /* 값은 쓰이는 곳(안쪽 요소)에서 계산되므로, 안쪽 요소들은 이 티켓 높이를 기준으로 삼는다. */
+  --u: calc(100cqh / 440);
 }
 
 .orange {
@@ -21,29 +34,48 @@
   flex-direction: column;
   min-height: 0;
   overflow: hidden;
-  border-radius: var(--radius-xl);
-  mask: radial-gradient(circle 22px at 50% -7px, transparent 21.5px, #000 22px);
-  -webkit-mask: radial-gradient(circle 22px at 50% -7px, transparent 21.5px, #000 22px);
+  border-radius: calc(10 * var(--u));
+  mask: radial-gradient(
+    circle calc(22 * var(--u)) at 50% calc(-7 * var(--u)),
+    transparent calc(21.5 * var(--u)),
+    #000 calc(22 * var(--u))
+  );
+  -webkit-mask: radial-gradient(
+    circle calc(22 * var(--u)) at 50% calc(-7 * var(--u)),
+    transparent calc(21.5 * var(--u)),
+    #000 calc(22 * var(--u))
+  );
 }
 
 .stub {
-  height: min(60px, 20%);
-  margin-top: 3px;
-  padding-top: var(--space-12);
-  border-radius: var(--radius-xl);
+  flex-shrink: 0;
+  height: calc(60 * var(--u));
+  margin-top: calc(3 * var(--u));
+  padding-top: calc(12 * var(--u));
+  border-radius: calc(10 * var(--u));
   color: var(--white);
   font: var(--text-med-12);
+  font-size: calc(12 * var(--u));
   text-align: center;
-  mask: radial-gradient(circle 8px at 50% 100%, transparent 7.5px, #000 8px) 0 0 /
-    calc(100% / 6) 100% repeat-x;
-  -webkit-mask: radial-gradient(circle 8px at 50% 100%, transparent 7.5px, #000 8px) 0 0 /
-    calc(100% / 6) 100% repeat-x;
+  mask: radial-gradient(
+      circle calc(8 * var(--u)) at 50% 100%,
+      transparent calc(7.5 * var(--u)),
+      #000 calc(8 * var(--u))
+    )
+    0 0 / calc(100% / 6) 100% repeat-x;
+  -webkit-mask: radial-gradient(
+      circle calc(8 * var(--u)) at 50% 100%,
+      transparent calc(7.5 * var(--u)),
+      #000 calc(8 * var(--u))
+    )
+    0 0 / calc(100% / 6) 100% repeat-x;
 }
 
 .caption {
-  margin: var(--space-24) 0 0;
+  margin: calc(24 * var(--u)) 0 0;
   color: var(--white);
   font: var(--text-med-12);
+  font-size: calc(12 * var(--u));
   text-align: center;
 }
 
@@ -54,25 +86,24 @@
   object-fit: cover;
 }
 
+/* ---------- 2번 티켓: 공연 정보 ---------- */
 .infoTop {
   display: flex;
   flex: 1;
   flex-direction: column;
   min-height: 0;
-  padding: 0 var(--space-16) var(--space-8);
+  padding: 0 calc(16 * var(--u)) calc(8 * var(--u));
 }
 
-.infoTop .caption {
-  margin-top: var(--space-24);
-}
-
+/* 제목은 최대 3줄. 넘치면 ...으로 자른다. 3줄 높이(약 99u)는 항상 들어가도록 아래 값들을 맞췄다. */
 .title {
   display: -webkit-box;
-  flex: 1;
-  margin: var(--space-12) 0 var(--space-8) var(--space-8);
+  flex: none;
+  margin: calc(12 * var(--u)) 0 calc(8 * var(--u)) calc(8 * var(--u));
   overflow: hidden;
   color: var(--black);
   font: var(--text-bold-28);
+  font-size: calc(28 * var(--u));
   line-height: 1.18;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
@@ -80,45 +111,53 @@
 
 .arrow {
   align-self: flex-end;
-  width: 70px;
-  height: 70px;
+  width: calc(70 * var(--u));
+  height: calc(70 * var(--u));
+  margin-top: auto;
 }
 
 .details {
   display: flex;
+  flex-shrink: 0;
   flex-direction: column;
-  gap: var(--space-4);
-  height: 34%;
-  min-height: 110px;
+  gap: calc(4 * var(--u));
+  height: calc(128 * var(--u));
   margin: 0;
-  padding: var(--space-16) var(--space-24);
+  padding: calc(16 * var(--u)) calc(24 * var(--u));
   background: var(--gray-8);
 }
 
 .line {
   display: flex;
-  gap: var(--space-4);
+  gap: calc(4 * var(--u));
 }
 
 .line dt {
   flex-shrink: 0;
-  width: 32px;
+  width: calc(32 * var(--u));
   color: var(--gray-3);
   font: var(--text-med-14);
+  font-size: calc(14 * var(--u));
 }
 
 .line dd {
+  min-width: 0;
   margin: 0;
+  overflow: hidden;
   color: var(--black);
   font: var(--text-semi-14);
+  font-size: calc(14 * var(--u));
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
+/* ---------- 3번 티켓: 공연 소개 ---------- */
 .introduction {
   display: flex;
   flex: 1;
   flex-direction: column;
   min-height: 0;
-  padding: 0 var(--space-20) var(--space-16);
+  padding: 0 calc(20 * var(--u)) calc(16 * var(--u));
 }
 
 .introduction .caption {
@@ -126,9 +165,10 @@
 }
 
 .introLabel {
-  margin: var(--space-16) 0 var(--space-12);
+  margin: calc(16 * var(--u)) 0 calc(12 * var(--u));
   color: var(--gray-4);
   font: var(--text-med-14);
+  font-size: calc(14 * var(--u));
 }
 
 .introText {
@@ -137,6 +177,7 @@
   overflow-y: auto;
   color: var(--white);
   font: var(--text-semi-14);
+  font-size: calc(14 * var(--u));
   line-height: 1.55;
   white-space: pre-line;
 }

@@ -19,10 +19,12 @@ interface TicketCarouselProps {
   onFaceChange: (index: number) => void
 }
 
-function getTicketSize() {
-  const height = Math.min(window.innerHeight * 0.5, 440)
-  return { width: (height * 5) / 8, height }
-}
+/** 티켓 가로:세로 비율(5:8). 크기 자체는 CSS(--ticket-h)가 정한다. */
+const TICKET_RATIO = 5 / 8
+/** 옆 티켓이 놓이는 간격: 티켓 너비의 82% */
+const SPREAD_RATIO = 0.82
+/** 옆 티켓이 내려앉는 높이: 기준 티켓 높이 440px에서 20px */
+const STEP_DOWN_RATIO = 20 / 440
 
 /** 가운데는 원색, 오른쪽에서 기다리는 티켓은 흐리게, 그보다 먼 티켓은 숨긴다. */
 function getTicketOpacity(slot: number) {
@@ -38,11 +40,9 @@ export function TicketCarousel({ invitation, onFaceChange }: TicketCarouselProps
   const [selected, setSelected] = useState(0)
   const [fanned, setFanned] = useState(false)
   const [delays, setDelays] = useState({ move: 0, fade: 0 })
-  const [size] = useState(getTicketSize)
+  const carouselRef = useRef<HTMLDivElement>(null)
   const drag = useRef<{ startX: number; moved: boolean } | null>(null)
   const ignoreNextClick = useRef(false)
-
-  const spread = size.width * 0.82
 
   function select(index: number) {
     const next = Math.min(Math.max(index, 0), FACES.length - 1)
@@ -80,13 +80,16 @@ export function TicketCarousel({ invitation, onFaceChange }: TicketCarouselProps
       return
     }
     const distance = event.clientX - current.startX
+    // 넘김 기준 거리도 지금 화면의 티켓 크기에서 계산한다.
+    const ticketHeight = carouselRef.current?.offsetHeight ?? 0
+    const spread = ticketHeight * TICKET_RATIO * SPREAD_RATIO
     if (Math.abs(distance) > spread * TURN_RATIO) select(selected + (distance < 0 ? 1 : -1))
   }
 
   return (
     <div
+      ref={carouselRef}
       className={styles.carousel}
-      style={{ height: size.height }}
       onPointerDown={(event) => (drag.current = { startX: event.clientX, moved: false })}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
@@ -96,8 +99,10 @@ export function TicketCarousel({ invitation, onFaceChange }: TicketCarouselProps
         const slot = fanned ? index - selected : 0
         const distance = Math.abs(slot)
         const angle = slot * FAN_ANGLE
-        const cornerRise = Math.sin(Math.abs(angle)) * (size.width / 2) - (1 - Math.cos(angle)) * size.height
-        const offsetY = distance * 20 + cornerRise
+        // 위치를 px 대신 "티켓 자기 크기의 %"로 계산한다. translate의 %는 요소 자신의 너비/높이 기준이라
+        // 티켓이 커지든 작아지든 부채꼴 모양이 똑같이 유지된다.
+        const cornerRise = Math.sin(Math.abs(angle)) * (TICKET_RATIO / 2) - (1 - Math.cos(angle))
+        const offsetY = (distance * STEP_DOWN_RATIO + cornerRise) * 100
         return (
           <button
             key={face}
@@ -105,12 +110,10 @@ export function TicketCarousel({ invitation, onFaceChange }: TicketCarouselProps
             className={styles.ticket}
             aria-label={`초대장 티켓 ${index + 1}`}
             style={{
-              width: size.width,
-              height: size.height,
               zIndex: FACES.length - Math.abs(index - selected),
               opacity: getTicketOpacity(slot),
               pointerEvents: distance > 1 || (!fanned && index !== 0) ? 'none' : 'auto',
-              transform: `translate(${slot * spread}px, ${offsetY}px) rotate(${angle}rad)`,
+              transform: `translate(${slot * SPREAD_RATIO * 100}%, ${offsetY}%) rotate(${angle}rad)`,
               transition: `transform ${MOVE_MS}ms ${MOVE_EASING} ${delays.move}ms, opacity ${FADE_MS}ms ease ${delays.fade}ms`,
             }}
             onClick={() => handleTicketClick(index)}
