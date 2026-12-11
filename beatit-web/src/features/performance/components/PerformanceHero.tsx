@@ -6,7 +6,8 @@ import styles from './PerformanceHero.module.css'
 /** 앱의 PerformanceHero. 포스터를 흐리게 깐 배경 위에 포스터, 날짜, 제목, D-Day를 둔다. */
 export function PerformanceHero({ performance }: { performance: PerformanceDetail }) {
   const posterUrl = performance.poster?.cdnUrl ?? null
-  const dDay = formatDDay(performance.bookingDeadline ?? performance.performanceDateTime)
+  // D-Day는 사전예매 마감일이 아니라 공연일 기준으로 센다.
+  const dDay = formatDDay(performance.performanceDateTime)
 
   return (
     <section className={styles.hero}>

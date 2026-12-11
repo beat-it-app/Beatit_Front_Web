@@ -49,7 +49,7 @@ export const FOOTER_COPY: Record<FooterVariant, FooterCopy> = {
 export const CONTACT_EMAIL = 'onbeat.it@gmail.com'
 
 export const STORE_LINKS = [
-  { label: '구글 플레이스토어 바로가기', href: 'https://play.google.com/store/apps/details?id=com.beatit.android' },
+  { label: '플레이스토어 바로가기', href: 'https://play.google.com/store/apps/details?id=com.beatit.android' },
   { label: '앱스토어 바로가기', href: 'https://apps.apple.com/app/id6819216969' },
 ] as const
 
