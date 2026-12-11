@@ -11,7 +11,8 @@ export function AppLayout() {
       <main className={styles.content}>
         <Outlet />
       </main>
-      <Footer variant={isInvitation ? 'invitation' : 'default'} />
+      {/* 목록·상세는 다운로드 배너 위에 선을 그어 본문과 분리한다. */}
+      <Footer variant={isInvitation ? 'invitation' : 'default'} divided={!isInvitation} />
     </div>
   )
 }

@@ -13,15 +13,17 @@ import styles from './Footer.module.css'
 interface FooterProps {
   /** 'invitation'이면 초대장용 문구, 아니면 목록·상세용 문구를 보여준다. */
   variant?: FooterVariant
+  /** true면 다운로드 배너 위에 회색 실선을 그어 위 콘텐츠와 분리한다. (목록·상세 화면용) */
+  divided?: boolean
 }
 
-export function Footer({ variant = 'default' }: FooterProps) {
+export function Footer({ variant = 'default', divided = false }: FooterProps) {
   const copy = FOOTER_COPY[variant]
 
   return (
     <footer className={styles.footer}>
       {/* 1. 앱 다운로드 CTA (흰 영역) */}
-      <section className={styles.cta}>
+      <section className={`${styles.cta} ${divided ? styles.divided : ''}`}>
         <div className={styles.ctaText}>
           <span className={styles.chip}>
             Beat It 다운로드
