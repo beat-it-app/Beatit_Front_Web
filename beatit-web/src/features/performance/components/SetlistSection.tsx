@@ -114,7 +114,7 @@ function SongItem({ number, song, playing, onTogglePreview }: SongItemProps) {
               className={styles.play}
               aria-label={playing ? "미리듣기 멈추기" : "미리듣기"}
               onClick={() => onTogglePreview(previewUrl)}>
-              <Icon name={playing ? "cloud/pause" : "cloud/play"} size={14} />
+              <Icon name={playing ? "etc/pause" : "etc/play"} size={20} />
             </button>
           )}
         </div>
