@@ -27,7 +27,8 @@
 }
 
 .hint {
-  --hint-rise: clamp(16px, 3.5svh, 30px);
+  /* 화살표 영역 높이(56px) 안에서 움직이도록 오르는 폭을 줄였다. */
+  --hint-rise: 8px;
 
   animation: arrow-hint 1600ms ease-in-out infinite;
 }
