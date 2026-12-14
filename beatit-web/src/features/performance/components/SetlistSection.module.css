@@ -50,8 +50,11 @@
 }
 
 .number {
-  min-width: 6px;
+  flex-shrink: 0;
+  width: 20px; /* 두 자리 번호까지 같은 너비로 고정해 앨범 사진 위치를 맞춘다 */
   font: var(--text-med-14);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
 }
 
 .cover {
