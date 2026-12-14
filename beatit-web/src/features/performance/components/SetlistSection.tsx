@@ -1,17 +1,21 @@
 import { useEffect, useRef, useState } from "react";
 import { Chip } from "@/shared/ui/Chip";
 import { Icon } from "@/shared/ui/Icon";
+import { smoothScrollTo } from "@/shared/lib/smoothScroll";
 import { getTeamLabel } from "../lib/teamLabel";
 import type { SetlistMusic, SetlistTeam } from "../types";
 import styles from "./SetlistSection.module.css";
 
 const VISIBLE_SONG_LIMIT = 10;
+const TEAM_SCROLL_DURATION = 400;
 
 export function SetlistSection({ setlist }: { setlist: SetlistTeam[] }) {
   const [teamIndex, setTeamIndex] = useState(0);
   const [showAll, setShowAll] = useState(false);
   const [playingUrl, setPlayingUrl] = useState<string | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const headerRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => () => audioRef.current?.pause(), []);
 
@@ -38,11 +42,22 @@ export function SetlistSection({ setlist }: { setlist: SetlistTeam[] }) {
     stopPreview();
     setTeamIndex(index);
     setShowAll(false);
+    scrollToListTop();
+  }
+
+  // 목록을 내려 본 상태에서 팀을 바꾸면, 고정된 헤더 바로 아래에 새 셋리의 1번 곡이 오도록 올린다.
+  function scrollToListTop() {
+    const section = sectionRef.current;
+    const header = headerRef.current;
+    if (!section || !header) return;
+    const stickyTop = parseFloat(getComputedStyle(header).top) || 0;
+    const target = window.scrollY + section.getBoundingClientRect().top - stickyTop;
+    if (window.scrollY > target) smoothScrollTo(target, TEAM_SCROLL_DURATION);
   }
 
   return (
-    <section>
-      <header className={styles.header}>
+    <section ref={sectionRef}>
+      <header ref={headerRef} className={styles.header}>
         <h2>공연 셋리스트</h2>
         {setlist.length === 0 ? (
           <p className={styles.noSetlist}>등록된 셋리스트 없음</p>
