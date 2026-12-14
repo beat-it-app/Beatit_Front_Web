@@ -13,7 +13,7 @@ export function InvitationExport({ invitation, captureRef }: InvitationExportPro
   return (
     <div ref={captureRef} className={styles.canvas}>
       <div className={styles.ticket}>
-        <InvitationTicket invitation={invitation} face="information" />
+        <InvitationTicket invitation={invitation} face="information" wrapTeam />
       </div>
       <p className={styles.notice}>
         <span>*</span>본 이미지는 공연 관람용 티켓이 아닙니다.
