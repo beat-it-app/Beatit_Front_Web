@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { saveAsImage } from '@/shared/lib/saveImage'
-import { smoothScrollTo } from '@/shared/lib/smoothScroll'
+import { useScrollLock } from '@/shared/hooks/useScrollLock'
+import { isSmoothScrolling, smoothScrollTo } from '@/shared/lib/smoothScroll'
 import { StateMessage } from '@/shared/ui/StateMessage'
 import { InvitationActions, type InvitationActionsStatus } from '../components/InvitationActions'
 import { InvitationExport } from '../components/InvitationExport'
 import { InvitationHero } from '../components/InvitationHero'
+import { PageLoading } from '../components/PageLoading'
 import { ScrollArrow } from '../components/ScrollArrow'
 import { TopActionBar } from '../components/TopActionBar'
 import { LAST_TICKET_INDEX } from '../components/TicketCarousel'
@@ -22,7 +24,8 @@ export function PerformanceInvitationPage() {
   const { publicId = '' } = useParams()
   const { state, retry } = usePerformanceInvitation(publicId)
 
-  if (state.status !== 'success') return <StateMessage state={state} onRetry={retry} />
+  if (state.status === 'loading') return <PageLoading placement="sticky" />
+  if (state.status === 'error') return <StateMessage state={state} onRetry={retry} />
   return <InvitationView publicId={publicId} invitation={state.data} />
 }
 
@@ -54,24 +57,27 @@ function InvitationView({ publicId, invitation }: InvitationViewProps) {
     setTouched(true)
   }
 
+  // 초기 화면과 1·2번 티켓에서는 맨 위로 올린 뒤 스크롤을 막는다. 3번 티켓에서만 아래로 내려볼 수 있다.
+  useScrollLock(!onLastTicket)
   useEffect(() => {
-    if (onLastTicket) return
-    smoothScrollTo(0)
-    const root = document.documentElement
-    root.style.overflow = 'hidden'
-    return () => {
-      root.style.overflow = ''
-    }
+    if (!onLastTicket) smoothScrollTo(0)
   }, [onLastTicket])
 
   useEffect(() => {
     function syncArrowWithScroll() {
+      // 카카오톡 인앱 브라우저처럼 스크롤 잠금이 안 먹는 환경 대비:
+      // 3번 티켓 전에는 화살표를 항상 아래 방향으로 두고, 스크롤이 내려가면 맨 위로 되돌린다.
+      if (!onLastTicket) {
+        setExpanded(false)
+        if (window.scrollY > 0 && !isSmoothScrolling()) window.scrollTo(0, 0)
+        return
+      }
       const heroHeight = heroRef.current?.offsetHeight ?? 0
       setExpanded(window.scrollY >= heroHeight * EXPAND_SCROLL_RATIO)
     }
     window.addEventListener('scroll', syncArrowWithScroll, { passive: true })
     return () => window.removeEventListener('scroll', syncArrowWithScroll)
-  }, [])
+  }, [onLastTicket])
 
   function toggleScroll() {
     if (!entered || !onLastTicket) return
@@ -113,6 +119,7 @@ function InvitationView({ publicId, invitation }: InvitationViewProps) {
           invitation={invitation}
           faceIndex={faceIndex}
           hinting={!touched}
+          hasSetlist={teamsWithSongs.length > 0}
           onFaceChange={handleFaceChange}
           onEntered={handleEntered}
         />
