@@ -3,8 +3,10 @@ import { Icon } from '@/shared/ui/Icon'
 import {
   CONTACT_EMAIL,
   FOOTER_COPY,
+  LAUNCH_NOTIFY_FORM_URL,
   SOCIAL_LINKS,
   STORE_LINKS,
+  STORE_LINKS_OPEN,
   type CopyLines,
   type FooterVariant,
 } from './footerContent'
@@ -35,7 +37,12 @@ export function Footer({ variant = 'default', divided = false }: FooterProps) {
         </div>
         <div className={styles.stores}>
           {STORE_LINKS.map((store) => (
-            <a key={store.href} className={styles.store} href={store.href} target="_blank" rel="noreferrer">
+            <a
+              key={store.href}
+              className={styles.store}
+              href={STORE_LINKS_OPEN ? store.href : LAUNCH_NOTIFY_FORM_URL}
+              target="_blank"
+              rel="noreferrer">
               {store.label}
               <span className={styles.storeArrow}>
                 <Icon name="etc/arrow_right" size={16} />

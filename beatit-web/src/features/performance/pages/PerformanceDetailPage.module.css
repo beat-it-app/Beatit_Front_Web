@@ -34,6 +34,17 @@
   font: var(--text-med-16);
 }
 
+/* 호스트 옆 "문의하기". 지도보기·예매 링크(InfoLink)와 같은 주황 밑줄 모양이지만, 이동 대신 팝업을 연다. */
+.inquiry {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--orange-2);
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
 .detailImage {
   display: block;
   width: 100%;

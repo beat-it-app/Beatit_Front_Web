@@ -48,6 +48,14 @@ export const FOOTER_COPY: Record<FooterVariant, FooterCopy> = {
 
 export const CONTACT_EMAIL = 'onbeat.it@gmail.com'
 
+/**
+ * 앱 출시 전까지 스토어 버튼은 출시 알림 신청 구글폼으로 보낸다.
+ * 출시 후에는 STORE_LINKS_OPEN을 true로 바꾸면 아래 STORE_LINKS의 스토어 주소로 바로 연결된다.
+ */
+export const STORE_LINKS_OPEN = false
+export const LAUNCH_NOTIFY_FORM_URL =
+  'https://docs.google.com/forms/d/e/1FAIpQLSeZJnLFrq9uD112G1MVFXlUDp3XNRgT4K2nSauffRDPvNkDAA/viewform'
+
 export const STORE_LINKS = [
   { label: '플레이스토어 바로가기', href: 'https://play.google.com/store/apps/details?id=com.beatit.android' },
   { label: '앱스토어 바로가기', href: 'https://apps.apple.com/app/id6819216969' },
