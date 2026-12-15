@@ -1,9 +1,10 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useEffectEvent, useRef, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import { saveAsImage } from '@/shared/lib/saveImage'
+import { createImageFile, needsShareToSaveImages, saveAsImage, shareImages } from '@/shared/lib/saveImage'
 import { useScrollLock } from '@/shared/hooks/useScrollLock'
 import { isSmoothScrolling, smoothScrollTo } from '@/shared/lib/smoothScroll'
 import { StateMessage } from '@/shared/ui/StateMessage'
+import { Toast } from '@/shared/ui/Toast'
 import { InvitationActions, type InvitationActionsStatus } from '../components/InvitationActions'
 import { InvitationExport } from '../components/InvitationExport'
 import { InvitationHero } from '../components/InvitationHero'
@@ -15,10 +16,11 @@ import { SetlistSection } from '../components/SetlistSection'
 import { SetlistExport } from '../components/SetlistExport'
 import { usePerformanceInvitation } from '../hooks/usePerformanceInvitation'
 import { getTeamLabel } from '../lib/teamLabel'
-import type { PerformanceInvitation } from '../types'
+import type { PerformanceInvitation, SetlistTeam } from '../types'
 import styles from './PerformanceInvitationPage.module.css'
 
 const EXPAND_SCROLL_RATIO = 0.65
+const TOAST_DURATION_MS = 3000
 
 export function PerformanceInvitationPage() {
   const { publicId = '' } = useParams()
@@ -44,6 +46,8 @@ function InvitationView({ publicId, invitation }: InvitationViewProps) {
   const [faceIndex, setFaceIndex] = useState(0)
   const [touched, setTouched] = useState(false)
   const [saveError, setSaveError] = useState<string | null>(null)
+  const [toastMessage, setToastMessage] = useState<string | null>(null)
+  const setlistFilesRef = useRef<Promise<File[]> | null>(null)
 
   const setlist = invitation.setlist ?? []
   const teamsWithSongs = setlist.filter((team) => team.musics.length > 0)
@@ -101,11 +105,52 @@ function InvitationView({ publicId, invitation }: InvitationViewProps) {
       }
     })
 
+  /** 팀별 셋리스트 이미지를 한 번만 만들어 두고 다시 쓴다. 실패하면 다음에 새로 만든다. */
+  function prepareSetlistFiles(): Promise<File[]> {
+    setlistFilesRef.current ??= createSetlistFiles().catch((error: unknown) => {
+      setlistFilesRef.current = null
+      throw error
+    })
+    return setlistFilesRef.current
+  }
+
+  async function createSetlistFiles(): Promise<File[]> {
+    const files: File[] = []
+    for (const [index, team] of teamsWithSongs.entries()) {
+      const node = setlistExportRefs.current[index]
+      if (node) files.push(await createImageFile(node, getSetlistFileName(team, index)))
+    }
+    return files
+  }
+
+  const getSetlistFileName = (team: SetlistTeam, index: number) =>
+    `${invitation.title}-${getTeamLabel(team, index)}-셋리스트`
+
+  // 공유 시트는 버튼을 누른 직후에만 열 수 있어서, 버튼이 켜질 때 이미지를 미리 만들어 둔다.
+  const sharesSetlist = teamsWithSongs.length > 1 && needsShareToSaveImages()
+  const prepareSetlistFilesEvent = useEffectEvent(() => {
+    prepareSetlistFiles().catch(() => {}) // 실패 안내는 버튼을 눌렀을 때 한다.
+  })
+  useEffect(() => {
+    if (sharesSetlist && expanded) prepareSetlistFilesEvent()
+  }, [sharesSetlist, expanded])
+
+  useEffect(() => {
+    if (!toastMessage) return
+    const timer = setTimeout(() => setToastMessage(null), TOAST_DURATION_MS)
+    return () => clearTimeout(timer)
+  }, [toastMessage])
+
   const saveSetlist = () =>
     save(async () => {
+      if (sharesSetlist) {
+        const result = await shareImages(await prepareSetlistFiles())
+        if (result === 'blocked') setToastMessage('이미지가 준비됐어요. 버튼을 한 번 더 눌러주세요.')
+        return
+      }
       for (const [index, team] of teamsWithSongs.entries()) {
         const node = setlistExportRefs.current[index]
-        if (node) await saveAsImage(node, `${invitation.title}-${getTeamLabel(team, index)}-셋리스트`)
+        if (node) await saveAsImage(node, getSetlistFileName(team, index))
       }
     })
 
@@ -134,6 +179,7 @@ function InvitationView({ publicId, invitation }: InvitationViewProps) {
         onViewDetails={() => navigate(`/performances/${publicId}`)}
       />
       {saveError && <p className={styles.error}>{saveError}</p>}
+      <Toast message={toastMessage} />
       {/* 공개된 곡이 하나도 없으면 섹션을 그리지 않아 버튼 바로 아래에 푸터가 온다. */}
       {hasSetlist && <SetlistSection setlist={setlist} />}
 
