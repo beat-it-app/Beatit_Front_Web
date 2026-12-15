@@ -1,7 +1,8 @@
 .page {
   --invitation-top-bar: 56px;
-  --invitation-arrow: 80px;
-  --invitation-actions-peek: 40px;
+  /* 티켓을 크게 보여주려고 화살표 영역과 버튼 미리보기 높이를 줄였다. (80 → 56, 40 → 16) */
+  --invitation-arrow: 56px;
+  --invitation-actions-peek: 16px;
 
   padding-bottom: var(--space-20);
 }

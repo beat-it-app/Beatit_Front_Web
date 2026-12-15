@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import searchIcon from '@/assets/icons/etc/search.svg'
+import { Spinner } from '@/shared/ui/Spinner'
 import { Toggle } from '@/shared/ui/Toggle'
+import { PageLoading } from '../components/PageLoading'
 import { PerformanceCard } from '../components/PerformanceCard'
 import { TopActionBar } from '../components/TopActionBar'
 import { usePerformanceList } from '../hooks/usePerformanceList'
@@ -20,11 +22,16 @@ export function PerformanceListPage() {
   const [keywordInput, setKeywordInput] = useState('')
   const [keyword, setKeyword] = useState('')
   const { entries, hasNext, status, loadMore, retry } = usePerformanceList(filter, keyword)
+  // 첫 응답을 받기 전까지만 전체 로딩 화면을 보여준다. 필터·검색·더보기 때는 목록을 유지한다.
+  const [settledOnce, setSettledOnce] = useState(false)
+  if (!settledOnce && status !== 'loading') setSettledOnce(true)
 
   useEffect(() => {
     const timer = setTimeout(() => setKeyword(keywordInput.trim()), SEARCH_DEBOUNCE_MS)
     return () => clearTimeout(timer)
   }, [keywordInput])
+
+  if (!settledOnce) return <PageLoading placement="static" />
 
   return (
     <>
@@ -66,7 +73,11 @@ export function PerformanceListPage() {
           ))}
         </div>
 
-        {status === 'loading' && <p className={styles.message}>불러오는 중이에요...</p>}
+        {status === 'loading' && (
+          <div className={styles.message}>
+            <Spinner size={28} />
+          </div>
+        )}
         {status === 'ready' && hasNext && (
           <button type="button" className={styles.more} onClick={loadMore}>
             더보기

@@ -9,16 +9,18 @@ export type TicketFace = "cover" | "information" | "introduction";
 interface InvitationTicketProps {
   invitation: PerformanceInvitation;
   face: TicketFace;
+  /** true면 팀 이름을 최대 2줄까지 보여준다. (저장 이미지용. 화면에서는 1줄) */
+  wrapTeam?: boolean;
 }
 
 /** 앱의 PerformanceInvitationTicket. 부모가 정해준 크기를 가득 채운다. */
-export function InvitationTicket({ invitation, face }: InvitationTicketProps) {
+export function InvitationTicket({ invitation, face, wrapTeam = false }: InvitationTicketProps) {
   const tone = face === "introduction" ? styles.dark : styles.orange;
   return (
     <div className={styles.ticket}>
       <div className={`${styles.top} ${tone}`}>
         {face === "cover" && <CoverFace />}
-        {face === "information" && <InformationFace invitation={invitation} />}
+        {face === "information" && <InformationFace invitation={invitation} wrapTeam={wrapTeam} />}
         {face === "introduction" && (
           <IntroductionFace description={invitation.invitationDescription} />
         )}
@@ -39,7 +41,7 @@ function CoverFace() {
   );
 }
 
-function InformationFace({ invitation }: { invitation: PerformanceInvitation }) {
+function InformationFace({ invitation, wrapTeam }: { invitation: PerformanceInvitation; wrapTeam: boolean }) {
   return (
     <>
       <div className={styles.infoTop}>
@@ -48,7 +50,7 @@ function InformationFace({ invitation }: { invitation: PerformanceInvitation }) 
         <img className={styles.arrow} src={blackArrow} alt="" />
       </div>
       <dl className={styles.details}>
-        <InformationLine label="팀" value={invitation.performanceTeam ?? ""} />
+        <InformationLine label="팀" value={invitation.performanceTeam ?? ""} wrap={wrapTeam} />
         <InformationLine label="날짜" value={formatDateTime(invitation.performanceDateTime)} />
         <InformationLine label="장소" value={invitation.placeName || "미정"} />
       </dl>
@@ -56,9 +58,9 @@ function InformationFace({ invitation }: { invitation: PerformanceInvitation }) 
   );
 }
 
-function InformationLine({ label, value }: { label: string; value: string }) {
+function InformationLine({ label, value, wrap = false }: { label: string; value: string; wrap?: boolean }) {
   return (
-    <div className={styles.line}>
+    <div className={`${styles.line} ${wrap ? styles.twoLines : ""}`}>
       <dt>{label}</dt>
       <dd>{value}</dd>
     </div>

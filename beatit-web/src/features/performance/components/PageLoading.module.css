@@ -1,0 +1,19 @@
+.screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100svh;
+  background: var(--black);
+}
+
+/* 앱바(56px)를 뺀 나머지 영역의 정가운데. overlay 앱바는 위에 겹쳐지므로 그 높이만큼 띄운다. */
+.center {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+}
+
+.belowOverlay {
+  padding-top: 56px;
+}

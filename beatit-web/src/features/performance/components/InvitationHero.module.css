@@ -3,7 +3,10 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: clamp(24px, 5svh, 40px);
+  /* 문구와 티켓 사이 간격. TicketCarousel이 남은 높이를 계산할 때도 이 값을 쓴다. */
+  --hero-gap: clamp(16px, 3svh, 28px);
+
+  gap: var(--hero-gap);
   height: calc(
     100svh - var(--invitation-top-bar) - var(--invitation-arrow) - var(--invitation-actions-peek)
   );
