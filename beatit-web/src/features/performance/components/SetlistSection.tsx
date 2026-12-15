@@ -59,17 +59,13 @@ export function SetlistSection({ setlist }: { setlist: SetlistTeam[] }) {
     <section ref={sectionRef}>
       <header ref={headerRef} className={styles.header}>
         <h2>공연 셋리스트</h2>
-        {setlist.length === 0 ? (
-          <p className={styles.noSetlist}>등록된 셋리스트 없음</p>
-        ) : (
-          <div className={styles.chips}>
-            {setlist.map((team, index) => (
-              <Chip key={index} selected={index === teamIndex} onClick={() => selectTeam(index)}>
-                {getTeamLabel(team, index)}
-              </Chip>
-            ))}
-          </div>
-        )}
+        <div className={styles.chips}>
+          {setlist.map((team, index) => (
+            <Chip key={index} selected={index === teamIndex} onClick={() => selectTeam(index)}>
+              {getTeamLabel(team, index)}
+            </Chip>
+          ))}
+        </div>
       </header>
 
       <div className={styles.songs}>

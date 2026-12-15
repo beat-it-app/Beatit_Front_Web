@@ -47,6 +47,7 @@ function InvitationView({ publicId, invitation }: InvitationViewProps) {
 
   const setlist = invitation.setlist ?? []
   const teamsWithSongs = setlist.filter((team) => team.musics.length > 0)
+  const hasSetlist = teamsWithSongs.length > 0
 
   const handleEntered = useCallback(() => setEntered(true), [])
   const onLastTicket = faceIndex === LAST_TICKET_INDEX
@@ -119,21 +120,22 @@ function InvitationView({ publicId, invitation }: InvitationViewProps) {
           invitation={invitation}
           faceIndex={faceIndex}
           hinting={!touched}
-          hasSetlist={teamsWithSongs.length > 0}
+          hasSetlist={hasSetlist}
           onFaceChange={handleFaceChange}
           onEntered={handleEntered}
         />
       </div>
-      <ScrollArrow expanded={expanded} pulsing={hinting} onClick={toggleScroll} />
+      <ScrollArrow hasSetlist={hasSetlist} expanded={expanded} pulsing={hinting} onClick={toggleScroll} />
       <InvitationActions
         status={actionsStatus}
-        hasSetlist={teamsWithSongs.length > 0}
+        hasSetlist={hasSetlist}
         onSaveInvitation={saveInvitation}
         onSaveSetlist={saveSetlist}
         onViewDetails={() => navigate(`/performances/${publicId}`)}
       />
       {saveError && <p className={styles.error}>{saveError}</p>}
-      <SetlistSection setlist={setlist} />
+      {/* 공개된 곡이 하나도 없으면 섹션을 그리지 않아 버튼 바로 아래에 푸터가 온다. */}
+      {hasSetlist && <SetlistSection setlist={setlist} />}
 
       <div className={styles.exports} aria-hidden="true">
         <InvitationExport invitation={invitation} captureRef={invitationExportRef} />
