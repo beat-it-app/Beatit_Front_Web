@@ -5,11 +5,15 @@
  */
 .carousel {
   /*
-   * 기본: 화면 높이의 50%. 단, 티켓 너비가 컬럼의 64%를 넘지 않게 한다.
-   * (64cqw 너비 → 높이는 × 8/5 = 102.4cqw)
-   * 430px 컬럼이면 최대 약 440px, 530px 컬럼이면 최대 약 543px 높이까지 커진다.
+   * 기준: 540px 화면에서 티켓 너비 295px. 즉 티켓 너비 = 컬럼의 54.63% (높이로는 × 8/5 = 87.4cqw).
+   * 540px 화면이면 295×472px, 375px 화면이면 약 205×328px.
+   * 단, 초기 화면은 스크롤이 막혀 있으므로 화면 높이 안에 들어가도록 높이를 제한한다.
+   * --hero-reserved: 상단 바 + 화살표 + 버튼 미리보기 + 안내 문구 두 줄(약 62px) + 문구와 티켓 사이 간격
    */
-  --ticket-h: clamp(300px, min(50svh, 102.4cqw), 543px);
+  --hero-reserved: calc(
+    var(--invitation-top-bar) + var(--invitation-arrow) + var(--invitation-actions-peek) + 62px + var(--hero-gap)
+  );
+  --ticket-h: clamp(300px, min(87.4cqw, 100svh - var(--hero-reserved)), 543px);
 
   position: relative;
   display: flex;
@@ -17,13 +21,6 @@
   height: var(--ticket-h);
   touch-action: pan-y;
   user-select: none;
-}
-
-/* 키가 작은 화면(아이폰 SE 등): 문구·화살표 자리를 남기도록 조금 더 줄인다. */
-@media (max-height: 700px) {
-  .carousel {
-    --ticket-h: min(46svh, 102.4cqw);
-  }
 }
 
 .ticket {

@@ -4,7 +4,7 @@ import { ShareButton } from './ShareButton'
 import styles from './TopActionBar.module.css'
 
 /** 바가 놓이는 방식. 화면마다 위치·배경만 다르고 버튼 구성은 아래 규칙을 따른다. */
-type TopActionBarPlacement =
+export type TopActionBarPlacement =
   | 'static' // 목록: 페이지 맨 위에 그냥 놓인다.
   | 'overlay' // 상세: 포스터 배경 위에 겹쳐 놓인다.
   | 'sticky' // 초대장: 스크롤해도 위에 붙어 있다.

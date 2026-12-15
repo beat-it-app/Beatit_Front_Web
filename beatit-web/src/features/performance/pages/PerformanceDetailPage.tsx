@@ -3,8 +3,10 @@ import { useParams } from 'react-router-dom'
 import { formatFullDateTime } from '@/shared/lib/format'
 import { StateMessage } from '@/shared/ui/StateMessage'
 import { DetailTabs } from '../components/DetailTabs'
+import { HostContactDialog, type HostContact } from '../components/HostContactDialog'
 import { InfoItem } from '../components/InfoItem'
 import { InfoLink } from '../components/InfoLink'
+import { PageLoading } from '../components/PageLoading'
 import { PerformanceHero } from '../components/PerformanceHero'
 import { TopActionBar } from '../components/TopActionBar'
 import { usePerformanceDetail } from '../hooks/usePerformanceDetail'
@@ -18,7 +20,8 @@ export function PerformanceDetailPage() {
   const { publicId = '' } = useParams()
   const { state, retry } = usePerformanceDetail(publicId)
 
-  if (state.status !== 'success') return <StateMessage state={state} onRetry={retry} />
+  if (state.status === 'loading') return <PageLoading placement="overlay" />
+  if (state.status === 'error') return <StateMessage state={state} onRetry={retry} />
   return <PerformanceDetailView performance={state.data} />
 }
 
@@ -39,9 +42,10 @@ function PerformanceDetailView({ performance }: { performance: PerformanceDetail
 
 const toExternalUrl = (url: string) => (/^https?:\/\//.test(url) ? url : `https://${url}`)
 
-function getContactHref({ hostLink, hostContact }: PerformanceDetail): string | null {
-  if (hostLink?.trim()) return toExternalUrl(hostLink.trim())
-  if (hostContact?.trim()) return `tel:${hostContact.replace(/[^0-9+]/g, '')}`
+/** 앱과 같은 규칙: 호스트 링크가 있으면 링크, 없으면 연락처(전화번호)를 보여준다. */
+function getHostContact({ hostLink, hostContact }: PerformanceDetail): HostContact | null {
+  if (hostLink?.trim()) return { type: 'link', value: hostLink.trim() }
+  if (hostContact?.trim()) return { type: 'phone', value: hostContact.trim() }
   return null
 }
 
@@ -49,7 +53,8 @@ function InfoTab({ performance }: { performance: PerformanceDetail }) {
   const placeName = performance.location?.locationName ?? performance.placeName
   const mapUrl = performance.location?.mapUrl
   const bookingLink = performance.bookingLink?.trim()
-  const contactHref = getContactHref(performance)
+  const hostContact = getHostContact(performance)
+  const [hostDialogOpen, setHostDialogOpen] = useState(false)
 
   return (
     <>
@@ -80,7 +85,19 @@ function InfoTab({ performance }: { performance: PerformanceDetail }) {
         <InfoItem label="호스트">
           <div className={styles.inlineRow}>
             <span className={styles.host}>{performance.hostName}</span>
-            {contactHref && <InfoLink href={contactHref}>문의하기</InfoLink>}
+            {hostContact && (
+              <>
+                <button type="button" className={styles.inquiry} onClick={() => setHostDialogOpen(true)}>
+                  문의하기
+                </button>
+                <HostContactDialog
+                  hostName={performance.hostName}
+                  contact={hostContact}
+                  open={hostDialogOpen}
+                  onClose={() => setHostDialogOpen(false)}
+                />
+              </>
+            )}
           </div>
         </InfoItem>
       )}

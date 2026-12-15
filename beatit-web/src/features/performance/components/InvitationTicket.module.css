@@ -84,6 +84,8 @@
   width: 100%;
   min-height: 0;
   object-fit: cover;
+  /* SVG 안의 그림자 필터는 Safari에서 흐려지는 원인이라 빼고, 같은 값(blur 4, 25%)을 CSS로 준다. */
+  filter: drop-shadow(0 0 calc(4 * var(--u)) rgb(0 0 0 / 25%));
 }
 
 /* ---------- 2번 티켓: 공연 정보 ---------- */
@@ -149,6 +151,15 @@
   font-size: calc(14 * var(--u));
   white-space: nowrap;
   text-overflow: ellipsis;
+}
+
+/* 저장 이미지의 팀 이름: 2줄까지 보여주고 넘치면 ...으로 자른다. (상자 높이 128u 안에 들어간다) */
+.line.twoLines dd {
+  display: -webkit-box;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
 /* ---------- 3번 티켓: 공연 소개 ---------- */
