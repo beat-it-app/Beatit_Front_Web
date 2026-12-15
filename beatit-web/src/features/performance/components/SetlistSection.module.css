@@ -13,12 +13,6 @@
   color: var(--white);
 }
 
-.noSetlist {
-  margin: 0;
-  color: var(--gray-4);
-  font: var(--text-reg-14);
-}
-
 .chips {
   display: flex;
   justify-content: center;
@@ -40,18 +34,21 @@
 }
 
 .song {
+  --song-number-width: 20px; /* 두 자리 번호까지 같은 너비로 고정해 앨범 사진 위치를 맞춘다 */
+  --song-gap: var(--space-12);
+
   padding: var(--space-12) var(--space-16);
 }
 
 .row {
   display: flex;
   align-items: center;
-  gap: var(--space-12);
+  gap: var(--song-gap);
 }
 
 .number {
   flex-shrink: 0;
-  width: 20px; /* 두 자리 번호까지 같은 너비로 고정해 앨범 사진 위치를 맞춘다 */
+  width: var(--song-number-width);
   font: var(--text-med-14);
   font-variant-numeric: tabular-nums;
   text-align: center;
@@ -111,7 +108,8 @@
 }
 
 .description {
-  margin: var(--space-8) 0 0 18px;
+  /* 번호 너비 + 간격만큼 들여 앨범 사진과 왼쪽 선을 맞춘다 */
+  margin: var(--space-8) 0 0 calc(var(--song-number-width) + var(--song-gap));
   color: var(--gray-5);
   font: var(--text-med-14);
   line-height: 1.4;
